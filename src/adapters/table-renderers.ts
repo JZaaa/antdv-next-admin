@@ -4,6 +4,8 @@ import type { VxeUI } from 'vxe-pc-ui';
 import { Button, Image, Input, InputNumber, Select, Switch } from 'antdv-next';
 import { defineAsyncComponent, defineComponent, h } from 'vue';
 
+import { appDefaultSettings } from '@/settings';
+
 import { cellValueRenderer } from './table-value';
 
 interface OperationConfig {
@@ -81,6 +83,14 @@ export function registerTableRenderers(ui: typeof VxeUI): void {
         const model = name === 'AntSwitch' ? 'checked' : 'value';
         return h(control, {
           ...props,
+          ...(name === 'AntSelect'
+            ? {
+                optionFilterProp:
+                  props?.optionFilterProp ??
+                  props?.['option-filter-prop'] ??
+                  appDefaultSettings.select.optionFilterProp,
+              }
+            : {}),
           [model]: row[column.field],
           [`onUpdate:${model}`]: (value: unknown) => {
             row[column.field] = value;

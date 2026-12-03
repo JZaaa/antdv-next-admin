@@ -139,7 +139,9 @@
           >搜索 API
           <Input v-model:value="query" placeholder="如 group、rules、submitOnChange" allow-clear
         /></label>
-        <label>结果 <Select v-model:value="status" :options="statusOptions" /></label>
+        <label
+          >结果 <Select v-model:value="status" :options="statusOptions" option-filter-prop="label"
+        /></label>
         <span role="status">{{ filteredRows.length }} / {{ auditRows.length }} 个对照条目</span>
       </div>
       <div class="form-doc-table-wrap">

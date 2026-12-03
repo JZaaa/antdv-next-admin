@@ -1,4 +1,5 @@
-import type { App, Component } from 'vue';
+import type { SelectProps } from 'antdv-next';
+import type { App, Component, PropType } from 'vue';
 
 import { defineAsyncComponent, defineComponent, h } from 'vue';
 
@@ -25,13 +26,32 @@ const withAllowClearDefault = (
   });
 };
 
-const SelectWithDefaults = withAllowClearDefault(
-  'ASelectWithDefaults',
-  defineAsyncComponent(() =>
-    import('antdv-next/dist/select/index').then((module) => module.default),
-  ),
-  () => appDefaultSettings.select.allowClear,
+const AsyncSelect = defineAsyncComponent(() =>
+  import('antdv-next/dist/select/index').then((module) => module.default),
 );
+const SelectWithDefaults = defineComponent({
+  name: 'ASelectWithDefaults',
+  inheritAttrs: false,
+  props: {
+    optionFilterProp: {
+      type: [String, Array] as PropType<SelectProps['optionFilterProp']>,
+      default: () => appDefaultSettings.select.optionFilterProp,
+    },
+  },
+  setup(props, { attrs, slots }) {
+    return () =>
+      h(
+        AsyncSelect,
+        {
+          ...attrs,
+          allowClear:
+            attrs.allowClear ?? attrs['allow-clear'] ?? appDefaultSettings.select.allowClear,
+          optionFilterProp: props.optionFilterProp,
+        },
+        slots,
+      );
+  },
+});
 
 const DatePickerWithDefaults = withAllowClearDefault(
   'ADatePickerWithDefaults',

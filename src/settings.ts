@@ -7,6 +7,7 @@ export interface InputDefaultSettings {
 
 export interface SelectDefaultSettings {
   allowClear: boolean;
+  optionFilterProp: string;
 }
 
 export interface DatePickerDefaultSettings {
@@ -98,6 +99,7 @@ export const appDefaultSettings: AppDefaultSettings = {
   },
   select: {
     allowClear: true,
+    optionFilterProp: 'label',
   },
   datePicker: {
     allowClear: true,

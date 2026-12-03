@@ -177,6 +177,9 @@ export function createFormRenderer<
             : undefined) ??
           modelProp({ component: schema.component, fieldName: props.name });
         const binds: Record<string, unknown> = {
+          ...(['Select', 'VbenSelect'].includes(String(schema.component))
+            ? { optionFilterProp: 'label' }
+            : {}),
           ...componentProps,
           ...(safeName(props.name, component, model) ? { name: props.name } : {}),
           onBlur: blur,
