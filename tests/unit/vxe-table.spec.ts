@@ -57,6 +57,15 @@ describe('VXE wrapper config and state', () => {
   });
 });
 describe('proxy callback contracts', () => {
+  it('keeps export-only tables local and respects disabled queries', () => {
+    const queryAll = vi.fn(async () => ({ items: [{ id: 1 }] }));
+    const local = wrapProxy({ ajax: { queryAll } }, () => ({}));
+    expect(local?.enabled).toBe(false);
+    expect(local?.ajax?.queryAll).toBeTypeOf('function');
+    const ajax = { query: async () => [] };
+    expect(wrapProxy({ enabled: false, ajax }, () => ({}))?.enabled).toBe(false);
+    expect(wrapProxy({ autoLoad: false, ajax }, () => ({}))?.enabled).toBe(true);
+  });
   it('discards late query responses and callbacks after unmount', async () => {
     let active = true;
     let release!: (result: object) => void;

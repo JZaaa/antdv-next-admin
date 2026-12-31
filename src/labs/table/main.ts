@@ -228,7 +228,7 @@ const app = createApp(
       virtual = virtualApi;
       return () =>
         h('main', { style: 'padding:20px' }, [
-          h('h1', 'VXE Table 4.23.12 acceptance'),
+          h('h1', `VXE Table ${VxeUI.tableVersion} acceptance`),
           show.value ? h(Remote) : null,
           h(Local, localProps.value),
           h(Lazy),
@@ -306,6 +306,74 @@ async function run(): Promise<void> {
       `native sort/filter payload ${JSON.stringify(last)}`,
     );
     return last;
+  });
+  await test('scrollable-filter-options', async () => {
+    const item = await probe({
+      gridOptions: {
+        height: 250,
+        filterConfig: { useScrollbar: true, transfer: false, maxHeight: 180 },
+        columns: [
+          { field: 'id', filters: rows.map(({ id }) => ({ label: String(id), value: id })) },
+        ],
+        data: rows,
+      },
+    });
+    try {
+      await item.api.grid!.openFilter('id');
+      await settle();
+      const view = item.host.querySelector<HTMLElement>('.vxe-table--scrollbar-filter-body-view');
+      assert(view && view.clientHeight > 0, 'filter panel missing');
+      view.scrollTop = view.scrollHeight;
+      assert(view.scrollTop > 0, 'long filter list cannot scroll');
+    } finally {
+      item.dispose();
+    }
+  });
+  await test('optional-progress-and-step-cells', async () => {
+    const Progress = VxeUI.getComponent('VxeProgress');
+    const Steps = VxeUI.getComponent('VxeSteps');
+    const StepItem = VxeUI.getComponent('VxeStepItem');
+    const item = await probe(
+      {
+        gridOptions: {
+          height: 200,
+          columns: [
+            { field: 'age', slots: { default: 'progress' } },
+            { field: 'name', slots: { default: 'steps' } },
+          ],
+          data: rows.slice(0, 1),
+        },
+      },
+      {
+        progress: () => h(Progress, { modelValue: 42, showText: true }),
+        steps: () => h(Steps, null, { default: () => h(StepItem, { title: 'Review' }) }),
+      },
+    );
+    try {
+      const { host } = item;
+      await new Promise<void>((resolve) => {
+        const deadline = performance.now() + 2000;
+        function checkCells(): void {
+          const ready =
+            host.querySelector('.vxe-progress') && host.querySelector('.vxe-steps--item-title');
+          if (ready || performance.now() >= deadline) resolve();
+          else requestAnimationFrame(checkCells);
+        }
+        checkCells();
+      });
+      const bar = host.querySelector('.vxe-progress');
+      const steps = host.querySelector('.vxe-steps--body');
+      assert(
+        bar?.textContent?.includes('42%') && getComputedStyle(bar).display === 'flex',
+        'progress',
+      );
+      assert(
+        steps?.textContent?.includes('Review') && getComputedStyle(steps).display === 'flex',
+        'steps',
+      );
+    } finally {
+      item.dispose();
+    }
   });
   await test('hide-retains-form-draft-no-request', async () => {
     const before = callCount;
@@ -1050,7 +1118,7 @@ async function run(): Promise<void> {
     assert(callCount === before + 1, 'remount count');
   });
   document.querySelector('#lab-report')!.textContent = JSON.stringify({
-    version: '4.23.12',
+    version: VxeUI.tableVersion,
     userAgent: navigator.userAgent,
     results,
     trace,

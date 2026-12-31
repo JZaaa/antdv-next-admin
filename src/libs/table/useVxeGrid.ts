@@ -288,6 +288,13 @@ export function useVxeGrid<T = TableRow, F = unknown, A = unknown>(
           value.pagerConfig.enabled = state.value.gridOptions.pagerConfig.enabled !== false;
         }
         const toolbar = value.toolbarConfig;
+        // VXE falls back to commitProxy('reload') when refresh has no custom handler.
+        const refresh = !!(
+          toolbar?.refresh &&
+          (toolbar.refreshOptions?.queryMethod ||
+            toolbar.refreshOptions?.query ||
+            value.proxyConfig?.enabled)
+        );
         const hasTitle = !!(
           state.value.tableTitle ||
           slots['table-title'] ||
@@ -297,7 +304,7 @@ export function useVxeGrid<T = TableRow, F = unknown, A = unknown>(
         const hasNativeToolbar = !!(
           toolbar?.tools?.length ||
           toolbar?.buttons?.length ||
-          toolbar?.refresh ||
+          refresh ||
           toolbar?.custom ||
           toolbar?.export ||
           toolbar?.import ||
@@ -307,6 +314,7 @@ export function useVxeGrid<T = TableRow, F = unknown, A = unknown>(
         if (requestedToolbar || hasNativeToolbar || hasTitle || slots['toolbar-tools']) {
           value.toolbarConfig = {
             ...toolbar,
+            refresh,
             slots: {
               ...toolbar?.slots,
               ...(hasTitle ? { buttons: 'toolbar-actions' } : {}),

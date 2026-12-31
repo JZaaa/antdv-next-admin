@@ -1,8 +1,7 @@
 import { defineAsyncComponent, type Component } from 'vue';
-import VxeUI from 'vxe-pc-ui/es/ui';
+import { VxeUI } from 'vxe-pc-ui/es/ui';
 
 // Preserve the complete VXE registry, loading non-table controls only when used.
-// Explicit imports let Vite produce chunks for the pinned vxe-pc-ui 4.20.33 release.
 // CheckboxButton and RadioButton are group dependencies, so init.ts registers them synchronously.
 /**
  * 为尚未注册的可选 VXE 控件注册异步组件，首次使用时加载并复用已有注册项。
@@ -53,6 +52,13 @@ export function registerOptionalVxeComponents(): void {
     VxePasswordInput: () => import('vxe-pc-ui/es/password-input').then((module) => module.default),
     VxePrintPageBreak: () =>
       import('vxe-pc-ui/es/print-page-break').then((module) => module.default),
+    VxeProgress: async () => {
+      const [module] = await Promise.all([
+        import('vxe-pc-ui/es/progress'),
+        import('vxe-pc-ui/es/progress/style.css'),
+      ]);
+      return module.default;
+    },
     VxePulldown: () => import('vxe-pc-ui/es/pulldown').then((module) => module.default),
     VxeRate: () => import('vxe-pc-ui/es/rate').then((module) => module.default),
     VxeResult: () => import('vxe-pc-ui/es/result').then((module) => module.default),
@@ -64,7 +70,14 @@ export function registerOptionalVxeComponents(): void {
     VxeSplitPane: () => import('vxe-pc-ui/es/split-pane').then((module) => module.default),
     VxeSlider: () => import('vxe-pc-ui/es/slider').then((module) => module.default),
     VxeSpace: () => import('vxe-pc-ui/es/space').then((module) => module.default),
-    VxeSteps: () => import('vxe-pc-ui/es/steps').then((module) => module.default),
+    VxeSteps: async () => {
+      const [module] = await Promise.all([
+        import('vxe-pc-ui/es/steps'),
+        import('vxe-pc-ui/es/steps/style.css'),
+      ]);
+      return module.default;
+    },
+    VxeStepItem: () => import('vxe-pc-ui/es/step-item').then((module) => module.default),
     VxeTabPane: () => import('vxe-pc-ui/es/tab-pane').then((module) => module.default),
     VxeTableSelect: () => import('vxe-pc-ui/es/table-select').then((module) => module.default),
     VxeTableTransfer: () => import('vxe-pc-ui/es/table-transfer').then((module) => module.default),

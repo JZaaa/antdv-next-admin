@@ -21,7 +21,10 @@ const username = process.argv.includes('--user') ? 'user' : 'admin';
 const chrome = process.env.TABLE_LAB_CHROME ?? 'E:/chrome-history/chrome-100/chrome.exe';
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const server = dev
-  ? await createServer({ configFile: join(root, 'labs/table/vite.config.ts'), server: { port: 0 } })
+  ? await createServer({
+      configFile: join(root, example ? 'vite.config.ts' : 'labs/table/vite.config.ts'),
+      server: { host: 'localhost', port: 0 },
+    })
   : await preview({
       configFile: false,
       root,
@@ -135,6 +138,8 @@ try {
     const result = await verifyExample(send, session, username);
     report = { results: result.results };
     await writeFile(`${artifact}-narrow.png`, Buffer.from(result.screenshot, 'base64'));
+    await writeFile(`${artifact}-viewed-light.png`, Buffer.from(result.viewedLight, 'base64'));
+    await writeFile(`${artifact}-viewed-dark.png`, Buffer.from(result.viewedDark, 'base64'));
   }
   const began = Date.now();
   while (!report) {

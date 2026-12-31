@@ -54,6 +54,10 @@ export async function verifyExample(send, session, username) {
   await click('basic', '恢复');
   await until(`!!document.querySelector('[data-table-demo="basic"] .vxe-body--row')`);
   results.push({ id: 'example-basic-data', status: 'pass' });
+  const refresh = (id) =>
+    evaluate(`document.querySelector('[data-table-demo="${id}"] .vxe-table-icon-repeat').closest('button').click()`);
+  if (await evaluate(`!!document.querySelector('[data-table-demo="basic"] .vxe-table-icon-repeat')`))
+    throw new Error('Local table exposes refresh without a handler');
   for (const id of ['search', 'edit', 'tree', 'virtual', 'viewed']) {
     await evaluate(`document.querySelector('[data-run="${id}"]').click()`);
     await until(`!!document.querySelector('[data-table-demo="${id}"] .vxe-body--row')`);
@@ -65,6 +69,12 @@ export async function verifyExample(send, session, username) {
     `document.querySelector('[data-table-demo="search"] [role=status]').textContent.includes('Member 12')`,
   );
   results.push({ id: 'example-codec-search', status: 'pass' });
+  const status = `document.querySelector('[data-table-demo="search"] [role=status]').textContent`;
+  await until(`document.querySelector('[data-table-demo="search"] .vxe-body--row').textContent.includes('Member 12')`);
+  const requests = await evaluate(`Number(${status}.match(/\\d+/)[0])`);
+  await refresh('search');
+  await until(`Number(${status}.match(/\\d+/)[0]) === ${requests + 1} && ${status}.includes('Member 12')`);
+  results.push({ id: 'example-remote-refresh', status: 'pass' });
   await click('edit', '编辑');
   await until(`!!document.querySelector('[data-table-demo="edit"] .vxe-body--row input')`);
   await evaluate(
@@ -147,11 +157,35 @@ export async function verifyExample(send, session, username) {
   await click('tree', '展开全部');
   await until(`document.querySelector('[data-table-demo="tree"]').textContent.includes('前端')`);
   results.push({ id: 'example-tree-expand', status: 'pass' });
+  const viewed = '[data-table-demo="viewed"]';
+  const readRow = `document.querySelector('${viewed} .vxe-row--viewed')`;
+  const waitForRead = () =>
+    until(`${readRow}?.textContent.includes('Record 1') && ${readRow}.querySelector('button:disabled')?.textContent.includes('已读')`);
   await click('viewed', '标记已读');
-  await until(`!!document.querySelector('[data-table-demo="viewed"] .vxe-row--viewed')`);
-  await click('viewed', '清空已读');
-  await until(`!document.querySelector('[data-table-demo="viewed"] .vxe-row--viewed')`);
+  await waitForRead();
   results.push({ id: 'example-viewed-operation', status: 'pass' });
+  await refresh('viewed');
+  await until(`!!document.querySelector('${viewed} .vxe-table-icon-repeat:not(.roll)')`);
+  await waitForRead();
+  const toggleViewed = () => evaluate(`document.querySelector('[data-run="viewed"]').click()`);
+  await toggleViewed();
+  await until(`!document.querySelector('${viewed} .schema-grid')`);
+  await toggleViewed();
+  await waitForRead();
+  results.push({ id: 'example-viewed-refresh-restore', status: 'pass' });
+  async function captureViewed() {
+    await evaluate(`document.querySelector('${viewed}').scrollIntoView({block:'center'})`);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    const highlighted = await evaluate(`(() => {
+      const cell = ${readRow}.querySelector('.vxe-body--column');
+      const other = document.querySelector('${viewed} .vxe-body--row:not(.vxe-row--viewed) .vxe-body--column');
+      return getComputedStyle(cell).backgroundColor !== getComputedStyle(other).backgroundColor &&
+        getComputedStyle(cell).boxShadow !== 'none' && getComputedStyle(${readRow}).opacity === '1';
+    })()`);
+    if (!highlighted) throw new Error('Missing read row highlight');
+    return (await send('Page.captureScreenshot', { format: 'png' }, session)).data;
+  }
+  const viewedLight = await captureViewed();
   const virtualRows = await evaluate(
     `document.querySelectorAll('[data-table-demo="virtual"] .vxe-body--row').length`,
   );
@@ -170,6 +204,10 @@ export async function verifyExample(send, session, username) {
   );
   if (dark === 'rgb(255, 255, 255)') throw new Error('Dark table remains white');
   results.push({ id: 'example-dark-theme', status: 'pass', observed: dark });
+  const viewedDark = await captureViewed();
+  await click('viewed', '清空已读');
+  await until(`!${readRow}`);
+  results.push({ id: 'example-viewed-themes-clear', status: 'pass' });
   await evaluate(`document.querySelector('.theme-icon-wrapper').closest('button').click()`);
   await until(`document.documentElement.getAttribute('data-vxe-ui-theme')==='light'`);
   await send(
@@ -187,5 +225,5 @@ export async function verifyExample(send, session, username) {
   results.push({ id: 'example-390px', status: 'pass', observed: narrow });
   await send('Emulation.clearDeviceMetricsOverride', {}, session);
   await evaluate('window.scrollTo(0,0)');
-  return { results, screenshot };
+  return { results, screenshot, viewedLight, viewedDark };
 }

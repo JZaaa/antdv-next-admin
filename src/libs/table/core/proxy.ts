@@ -49,5 +49,6 @@ export function wrapProxy<T>(
       },
     });
   }
-  return { ...proxy, enabled: !!proxy.ajax, autoLoad: false, ajax };
+  const enabled = proxy.enabled !== false && typeof ajax.query === 'function';
+  return { ...proxy, enabled, autoLoad: false, ajax };
 }

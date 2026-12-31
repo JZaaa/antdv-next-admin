@@ -1227,6 +1227,14 @@ export default {
   'external.link.openVue': 'Open Vue',
 
   examples: {
+    viewedTable: {
+      title: 'Read status, import and export',
+      hint: 'Read status is saved per account in this browser for 24 hours after the last update.',
+      name: 'Name',
+      mark: 'Mark as read',
+      read: 'Read',
+      clear: 'Clear read status',
+    },
     cellValue: {
       title: 'Value display / CellValue',
       description:

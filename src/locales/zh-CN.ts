@@ -1208,6 +1208,14 @@ export default {
   'external.link.openVue': '打开 Vue 官网',
 
   examples: {
+    viewedTable: {
+      title: '已读持久化与导入导出',
+      hint: '已读标记按账号保存在当前浏览器中，最后一次更新后保留 24 小时。',
+      name: '名称',
+      mark: '标记已读',
+      read: '已读',
+      clear: '清空已读',
+    },
     cellValue: {
       title: '通用值展示 / CellValue',
       description:

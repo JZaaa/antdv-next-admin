@@ -180,8 +180,8 @@ importers:
         specifier: ^4.25.12
         version: 4.25.12(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
       '@vxe-ui/core':
-        specifier: 4.5.3
-        version: 4.5.3(vue@3.5.44(typescript@6.0.3))
+        specifier: 4.5.18
+        version: 4.5.18(vue@3.5.44(typescript@6.0.3))
       antdv-next:
         specifier: ^1.9.0
         version: 1.9.0(vue@3.5.44(typescript@6.0.3))
@@ -222,14 +222,14 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0(vue@3.5.44(typescript@6.0.3))
       vxe-pc-ui:
-        specifier: 4.20.33
-        version: 4.20.33(vue@3.5.44(typescript@6.0.3))
+        specifier: 4.22.2
+        version: 4.22.2(vue@3.5.44(typescript@6.0.3))
       vxe-table:
-        specifier: 4.23.12
-        version: 4.23.12
+        specifier: 4.24.17
+        version: 4.24.17
       xe-utils:
-        specifier: 4.1.4
-        version: 4.1.4
+        specifier: 4.4.2
+        version: 4.4.2
       zod:
         specifier: 4.6.5
         version: 4.6.5
@@ -1716,8 +1716,8 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@vxe-ui/core@4.5.3':
-    resolution: {integrity: sha512-wdcgCIix9EbPrcUF4AfiJFGEFRn87FSDTk2yCYcsxdpAPqwaaBF7zC9ZFIrrGvhYkTOhNjtISVgiFjpvFOITMg==}
+  '@vxe-ui/core@4.5.18':
+    resolution: {integrity: sha512-CvcaUZDtsQn9z3EKnal4vR0hDpVskVhuoE2uAj2VzXGkNrRw4EnDAax/MS7MU0WvbgmrhIDE8Tgc8jThPG0qMQ==}
     peerDependencies:
       vue: ^3.2.0
 
@@ -3226,11 +3226,11 @@ packages:
     peerDependencies:
       vue: ^3.0.1
 
-  vxe-pc-ui@4.20.33:
-    resolution: {integrity: sha512-gYA3tp0Hp5TeTaRKY5/S9RSJGjHni94bMlBCyucUj4TurHqklPTsoUWhICLkJ5wqvYnwMWDbO2eFtuJAlxIXgQ==}
+  vxe-pc-ui@4.22.2:
+    resolution: {integrity: sha512-TueWO8LepdOI2Q6Qj1vurD1EZhSUyo5T/chiKA0Q3MHr2DN+U5WkNVsCiCGirGbBM0QheSUvh+ao7/9HQSiWmw==}
 
-  vxe-table@4.23.12:
-    resolution: {integrity: sha512-3UGSCtk6enXk/B9v47D2qb0C1UXE8yCcCfuHT4ow2sDg5TW6Cj3UZdg91Aqc+EoSRSoT6dVfgBXpHJKYamNSTw==}
+  vxe-table@4.24.17:
+    resolution: {integrity: sha512-i0+N8E3iW6kxmUGRVBR8SK2xVY7GguNrXxynGy1DZIgdroQNtBZydguWj41SmS41NDpzGK0Osh6/oHqyKcEupg==}
 
   w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
@@ -3258,8 +3258,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  xe-utils@4.1.4:
-    resolution: {integrity: sha512-bzLJZkRaLX8BPTXjZkxZWq40XshK06/4kdfKhZehsa4V3juQbvaTS9302mdL2keM88EmL9sAlrfPLDn/2npBfg==}
+  xe-utils@4.4.2:
+    resolution: {integrity: sha512-Vv+QHLzogutBVuM+B0Z4lNnFe9hNYNAwcFK0kX7hODl/g2KIy+CdJJnI5xRaiNYUaDTx7FrF3RtkeexxI1xd4w==}
 
   zod-defaults@0.2.3:
     resolution: {integrity: sha512-7pYkOH1/c+Ril5AZUYtsbhMkehkI8CMqzFZ7YZXfC9SMLRvZuLyonQE7BAIVSNxeTpqTZmW5BLxGSzWMnKNdIw==}
@@ -5046,11 +5046,11 @@ snapshots:
     dependencies:
       vue: 3.5.44(typescript@6.0.3)
 
-  '@vxe-ui/core@4.5.3(vue@3.5.44(typescript@6.0.3))':
+  '@vxe-ui/core@4.5.18(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       dom-zindex: 1.0.8
       vue: 3.5.44(typescript@6.0.3)
-      xe-utils: 4.1.4
+      xe-utils: 4.4.2
 
   acorn@8.19.0: {}
 
@@ -6829,13 +6829,13 @@ snapshots:
       sortablejs: 1.14.0
       vue: 3.5.44(typescript@6.0.3)
 
-  vxe-pc-ui@4.20.33(vue@3.5.44(typescript@6.0.3)):
+  vxe-pc-ui@4.22.2(vue@3.5.44(typescript@6.0.3)):
     dependencies:
-      '@vxe-ui/core': 4.5.3(vue@3.5.44(typescript@6.0.3))
+      '@vxe-ui/core': 4.5.18(vue@3.5.44(typescript@6.0.3))
     transitivePeerDependencies:
       - vue
 
-  vxe-table@4.23.12: {}
+  vxe-table@4.24.17: {}
 
   w3c-keyname@2.2.8: {}
 
@@ -6847,7 +6847,7 @@ snapshots:
 
   ws@8.22.0: {}
 
-  xe-utils@4.1.4: {}
+  xe-utils@4.4.2: {}
 
   zod-defaults@0.2.3(zod@4.6.5):
     dependencies:

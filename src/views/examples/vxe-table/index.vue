@@ -1,7 +1,7 @@
 <template>
   <main class="vxe-documentation">
     <h1>VXE Table</h1>
-    <p>v4.23.12 · useVxeGrid · SchemaForm</p>
+    <p>v{{ VxeUI.tableVersion }} · useVxeGrid · SchemaForm</p>
     <section v-for="demo in demos" :key="demo.id" :data-table-demo="demo.id">
       <header>
         <h2>{{ demo.title }}</h2>
@@ -21,6 +21,7 @@
 import { Button } from 'antdv-next';
 import { shallowRef } from 'vue';
 
+import { VxeUI } from '@/adapters/table';
 import { $t } from '@/locales';
 
 import BasicDemo from './demos/BasicDemo.vue';
@@ -55,7 +56,14 @@ const demos = [
   { id: 'edit', title: '行编辑、校验与保存', component: EditDemo, source: edit },
   { id: 'tree', title: '树形与选择', component: TreeDemo, source: tree },
   { id: 'virtual', title: '虚拟滚动', component: VirtualDemo, source: virtual },
-  { id: 'viewed', title: '已读持久化与导入导出', component: ViewedDemo, source: viewed },
+  {
+    id: 'viewed',
+    get title() {
+      return $t('examples.viewedTable.title');
+    },
+    component: ViewedDemo,
+    source: viewed,
+  },
 ];
 const active = shallowRef(new Set(['basic']));
 function toggle(id: string): void {
