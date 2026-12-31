@@ -22,7 +22,10 @@
             </a-splitter>
 
             <h4 style="margin-top: 24px">{{ $t('exampleSplitter.verticalSplit') }}</h4>
-            <a-splitter :style="{ height: '200px', border: '1px solid var(--color-border)' }" orientation="vertical">
+            <a-splitter
+              :style="{ height: '200px', border: '1px solid var(--color-border)' }"
+              orientation="vertical"
+            >
               <a-splitter-panel>
                 <div class="panel-content panel-top">
                   {{ $t('exampleSplitter.topPanel') }}
@@ -119,24 +122,12 @@
               <a-splitter-panel :size="220" :min="180">
                 <div class="panel-content panel-file-tree">
                   <div class="file-tree">
-                    <div class="file-item folder">
-                      <FolderOutlined /> src
-                    </div>
-                    <div class="file-item">
-                      <FileOutlined /> main.ts
-                    </div>
-                    <div class="file-item">
-                      <FileOutlined /> App.vue
-                    </div>
-                    <div class="file-item folder">
-                      <FolderOutlined /> components
-                    </div>
-                    <div class="file-item">
-                      <FileOutlined /> Header.vue
-                    </div>
-                    <div class="file-item">
-                      <FileOutlined /> Footer.vue
-                    </div>
+                    <div class="file-item folder"><FolderOutlined /> src</div>
+                    <div class="file-item"><FileOutlined /> main.ts</div>
+                    <div class="file-item"><FileOutlined /> App.vue</div>
+                    <div class="file-item folder"><FolderOutlined /> components</div>
+                    <div class="file-item"><FileOutlined /> Header.vue</div>
+                    <div class="file-item"><FileOutlined /> Footer.vue</div>
                   </div>
                 </div>
               </a-splitter-panel>
@@ -144,7 +135,9 @@
                 <a-splitter orientation="vertical">
                   <a-splitter-panel>
                     <div class="panel-content panel-code">
-                      <pre class="code-preview"><code>import {{ '{' }} createApp {{ '}' }} from 'vue'
+                      <pre
+                        class="code-preview"
+                      ><code>import {{ '{' }} createApp {{ '}' }} from 'vue'
 import App from './App.vue'
 import router from './router'
 
@@ -169,14 +162,14 @@ app.mount('#app')</code></pre>
 </template>
 
 <script setup lang="ts">
-import { FileOutlined, FolderOutlined } from '@antdv-next/icons'
-import { ref } from 'vue'
+import { FileOutlined, FolderOutlined } from '@antdv-next/icons';
+import { ref } from 'vue';
 
-const activeTab = ref('basic')
-const configMinSize = ref(100)
-const configMaxSize = ref(400)
-const configDefaultSize = ref(200)
-const configResizable = ref(true)
+const activeTab = ref('basic');
+const configMinSize = ref(100);
+const configMaxSize = ref(400);
+const configDefaultSize = ref(200);
+const configResizable = ref(true);
 </script>
 
 <style scoped lang="scss">

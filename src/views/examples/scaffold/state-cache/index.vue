@@ -76,6 +76,7 @@ import { useRoute } from 'vue-router';
 import { $t } from '@/locales';
 import { useDemoStateCacheStore } from '@/stores/demoStateCache';
 import { useTabsStore } from '@/stores/tabs';
+
 import CachePanel from './CachePanel.vue';
 
 const cacheStore = useDemoStateCacheStore();

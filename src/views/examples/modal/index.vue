@@ -80,12 +80,7 @@
       @ok="handleConfirm"
       @cancel="handleCancel"
     >
-      <a-alert
-        type="info"
-        show-icon
-        :title="$t('exampleModal.hint')"
-        style="margin-bottom: 16px"
-      />
+      <a-alert type="info" show-icon :title="$t('exampleModal.hint')" style="margin-bottom: 16px" />
 
       <div class="flex flex-col gap-3">
         <h3>{{ $t('exampleModal.contentTitle') }}</h3>

@@ -308,7 +308,6 @@ const getTabLabel = (tab: Tab): string => {
 </script>
 
 <style scoped lang="scss">
-
 .tab-bar {
   display: flex;
   align-items: center;

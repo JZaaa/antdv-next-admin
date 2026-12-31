@@ -1,59 +1,59 @@
-import type { AppRouteRecordRaw } from "@/types/router";
+import type { AppRouteRecordRaw } from '@/types/router';
 
-import { PERMISSIONS } from "@/constants/permissions";
-import { $t } from "@/locales";
+import { PERMISSIONS } from '@/constants/permissions';
+import { $t } from '@/locales';
 
 /**
  * Static routes that don't require authentication
  */
 export const staticRoutes: AppRouteRecordRaw[] = [
   {
-    path: "/login",
-    name: "Login",
-    component: () => import("@/views/login/index.vue"),
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/login/index.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("login.title");
+        return $t('login.title');
       },
       requiresAuth: false,
       hidden: true,
     },
   },
   {
-    path: "/404",
-    name: "NotFound",
-    component: () => import("@/views/error/404.vue"),
+    path: '/404',
+    name: 'NotFound',
+    component: () => import('@/views/error/404.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("error.404");
+        return $t('error.404');
       },
       requiresAuth: false,
       hidden: true,
     },
   },
   {
-    path: "/403",
-    name: "Forbidden",
-    component: () => import("@/views/error/403.vue"),
+    path: '/403',
+    name: 'Forbidden',
+    component: () => import('@/views/error/403.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("error.403");
+        return $t('error.403');
       },
       requiresAuth: false,
       hidden: true,
     },
   },
   {
-    path: "/500",
-    name: "ServerError",
-    component: () => import("@/views/error/500.vue"),
+    path: '/500',
+    name: 'ServerError',
+    component: () => import('@/views/error/500.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("error.500");
+        return $t('error.500');
       },
       requiresAuth: false,
       hidden: true,
@@ -66,83 +66,83 @@ export const staticRoutes: AppRouteRecordRaw[] = [
  */
 export const basicRoutes: AppRouteRecordRaw[] = [
   {
-    path: "/",
-    name: "Root",
-    redirect: "/dashboard",
-    component: () => import("@/components/Layout/AdminLayout.vue"),
+    path: '/',
+    name: 'Root',
+    redirect: '/dashboard',
+    component: () => import('@/components/Layout/AdminLayout.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("menu.dashboard");
+        return $t('menu.dashboard');
       },
       requiresAuth: true,
     },
     children: [
       {
-        path: "/redirect/:path(.*)",
-        name: "Redirect",
-        component: () => import("@/views/redirect/index.vue"),
+        path: '/redirect/:path(.*)',
+        name: 'Redirect',
+        component: () => import('@/views/redirect/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("common.redirecting");
+            return $t('common.redirecting');
           },
           hidden: true,
         },
       },
       {
-        path: "dashboard",
-        name: "Dashboard",
-        component: () => import("@/views/dashboard/index.vue"),
+        path: 'dashboard',
+        name: 'Dashboard',
+        component: () => import('@/views/dashboard/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.dashboard");
+            return $t('menu.dashboard');
           },
-          icon: "DashboardOutlined",
+          icon: 'DashboardOutlined',
           requiresAuth: true,
           affix: true,
           order: 1,
         },
       },
       {
-        path: "profile",
-        name: "Profile",
-        component: () => import("@/views/profile/index.vue"),
+        path: 'profile',
+        name: 'Profile',
+        component: () => import('@/views/profile/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.profile");
+            return $t('menu.profile');
           },
-          icon: "UserOutlined",
+          icon: 'UserOutlined',
           requiresAuth: true,
           hidden: true,
         },
       },
       {
-        path: "notifications",
-        name: "Notifications",
-        component: () => import("@/views/notification/index.vue"),
+        path: 'notifications',
+        name: 'Notifications',
+        component: () => import('@/views/notification/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("layout.notifications");
+            return $t('layout.notifications');
           },
-          icon: "BellOutlined",
+          icon: 'BellOutlined',
           requiresAuth: true,
           hidden: true,
         },
       },
       {
-        path: "about",
-        name: "About",
-        component: () => import("@/views/about/index.vue"),
+        path: 'about',
+        name: 'About',
+        component: () => import('@/views/about/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.about");
+            return $t('menu.about');
           },
-          icon: "InfoCircleOutlined",
+          icon: 'InfoCircleOutlined',
           requiresAuth: true,
           order: 5,
         },
@@ -156,72 +156,72 @@ export const basicRoutes: AppRouteRecordRaw[] = [
  */
 export const asyncRoutes: AppRouteRecordRaw[] = [
   {
-    path: "/organization",
-    name: "Organization",
-    redirect: "/organization/dept",
-    component: () => import("@/components/Layout/AdminLayout.vue"),
+    path: '/organization',
+    name: 'Organization',
+    redirect: '/organization/dept',
+    component: () => import('@/components/Layout/AdminLayout.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("menu.organization");
+        return $t('menu.organization');
       },
-      icon: "TeamOutlined",
+      icon: 'TeamOutlined',
       requiresAuth: true,
       order: 3,
     },
     children: [
       {
-        path: "dept",
-        name: "OrganizationDept",
-        component: () => import("@/views/system/dept/index.vue"),
+        path: 'dept',
+        name: 'OrganizationDept',
+        component: () => import('@/views/system/dept/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.dept");
+            return $t('menu.dept');
           },
-          icon: "ApartmentOutlined",
+          icon: 'ApartmentOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_DEPT_VIEW],
         },
       },
       {
-        path: "user",
-        name: "OrganizationUser",
-        component: () => import("@/views/system/user/index.vue"),
+        path: 'user',
+        name: 'OrganizationUser',
+        component: () => import('@/views/system/user/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.user");
+            return $t('menu.user');
           },
-          icon: "UserOutlined",
+          icon: 'UserOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_USER_VIEW],
         },
       },
       {
-        path: "role",
-        name: "OrganizationRole",
-        component: () => import("@/views/system/role/index.vue"),
+        path: 'role',
+        name: 'OrganizationRole',
+        component: () => import('@/views/system/role/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.role");
+            return $t('menu.role');
           },
-          icon: "TeamOutlined",
+          icon: 'TeamOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_ROLE_VIEW],
         },
       },
       {
-        path: "permission",
-        name: "OrganizationPermission",
-        component: () => import("@/views/system/permission/index.vue"),
+        path: 'permission',
+        name: 'OrganizationPermission',
+        component: () => import('@/views/system/permission/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.permission");
+            return $t('menu.permission');
           },
-          icon: "SafetyOutlined",
+          icon: 'SafetyOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_PERMISSION_VIEW],
         },
@@ -229,72 +229,72 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
     ],
   },
   {
-    path: "/system",
-    name: "System",
-    redirect: "/system/config",
-    component: () => import("@/components/Layout/AdminLayout.vue"),
+    path: '/system',
+    name: 'System',
+    redirect: '/system/config',
+    component: () => import('@/components/Layout/AdminLayout.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("menu.system");
+        return $t('menu.system');
       },
-      icon: "SettingOutlined",
+      icon: 'SettingOutlined',
       requiresAuth: true,
       order: 4,
     },
     children: [
       {
-        path: "config",
-        name: "SystemConfig",
-        component: () => import("@/views/system/config/index.vue"),
+        path: 'config',
+        name: 'SystemConfig',
+        component: () => import('@/views/system/config/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.config");
+            return $t('menu.config');
           },
-          icon: "ControlOutlined",
+          icon: 'ControlOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_CONFIG_VIEW],
         },
       },
       {
-        path: "dict",
-        name: "SystemDict",
-        component: () => import("@/views/system/dict/index.vue"),
+        path: 'dict',
+        name: 'SystemDict',
+        component: () => import('@/views/system/dict/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.dict");
+            return $t('menu.dict');
           },
-          icon: "BookOutlined",
+          icon: 'BookOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_DICT_VIEW],
         },
       },
       {
-        path: "file",
-        name: "SystemFile",
-        component: () => import("@/views/system/file/index.vue"),
+        path: 'file',
+        name: 'SystemFile',
+        component: () => import('@/views/system/file/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.file");
+            return $t('menu.file');
           },
-          icon: "FolderOutlined",
+          icon: 'FolderOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_FILE_VIEW],
         },
       },
       {
-        path: "log",
-        name: "SystemLog",
-        component: () => import("@/views/system/log/index.vue"),
+        path: 'log',
+        name: 'SystemLog',
+        component: () => import('@/views/system/log/index.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.log");
+            return $t('menu.log');
           },
-          icon: "FileTextOutlined",
+          icon: 'FileTextOutlined',
           requiresAuth: true,
           requiredPermissions: [PERMISSIONS.SYSTEM_LOG_VIEW],
         },
@@ -302,91 +302,87 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
     ],
   },
   {
-    path: "/examples",
-    name: "Examples",
-    redirect: "/examples/pro-table-advanced",
-    component: () => import("@/components/Layout/AdminLayout.vue"),
+    path: '/examples',
+    name: 'Examples',
+    redirect: '/examples/pro-table-advanced',
+    component: () => import('@/components/Layout/AdminLayout.vue'),
     meta: {
       /** @returns 当前语言的路由标题。 */
       get title() {
-        return $t("menu.examples");
+        return $t('menu.examples');
       },
-      icon: "AppstoreOutlined",
+      icon: 'AppstoreOutlined',
       requiresAuth: true,
       order: 2,
     },
     children: [
       {
-        path: "quick-start",
-        name: "ExamplesQuickStartGroup",
-        redirect: "/examples/pro-table-advanced",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'quick-start',
+        name: 'ExamplesQuickStartGroup',
+        redirect: '/examples/pro-table-advanced',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesQuickStart");
+            return $t('menu.examplesQuickStart');
           },
-          icon: "ThunderboltOutlined",
+          icon: 'ThunderboltOutlined',
           requiresAuth: true,
           order: 1,
         },
         children: [
           {
-            path: "/examples/pro-table-advanced",
-            name: "ExamplesProTableAdvanced",
-            component: () =>
-              import("@/views/examples/scaffold/pro-table-advanced/index.vue"),
+            path: '/examples/pro-table-advanced',
+            name: 'ExamplesProTableAdvanced',
+            component: () => import('@/views/examples/scaffold/pro-table-advanced/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.proTableAdvanced");
+                return $t('menu.proTableAdvanced');
               },
-              icon: "TableOutlined",
+              icon: 'TableOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/complex-form",
-            name: "ExamplesComplexForm",
-            component: () =>
-              import("@/views/examples/scaffold/complex-form/index.vue"),
+            path: '/examples/complex-form',
+            name: 'ExamplesComplexForm',
+            component: () => import('@/views/examples/scaffold/complex-form/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.complexForm");
+                return $t('menu.complexForm');
               },
-              icon: "FormOutlined",
+              icon: 'FormOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/master-detail",
-            name: "ExamplesMasterDetail",
-            component: () =>
-              import("@/views/examples/scaffold/master-detail/index.vue"),
+            path: '/examples/master-detail',
+            name: 'ExamplesMasterDetail',
+            component: () => import('@/views/examples/scaffold/master-detail/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.masterDetail");
+                return $t('menu.masterDetail');
               },
-              icon: "ProfileOutlined",
+              icon: 'ProfileOutlined',
               requiresAuth: true,
               order: 3,
             },
           },
           {
-            path: "/examples/virtual-table",
-            name: "ExamplesVirtualTable",
-            component: () =>
-              import("@/views/examples/scaffold/virtual-table/index.vue"),
+            path: '/examples/virtual-table',
+            name: 'ExamplesVirtualTable',
+            component: () => import('@/views/examples/scaffold/virtual-table/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.virtualTable");
+                return $t('menu.virtualTable');
               },
-              icon: "TableOutlined",
+              icon: 'TableOutlined',
               requiresAuth: true,
               order: 4,
             },
@@ -394,87 +390,86 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "form-input",
-        name: "ExamplesFormInputGroup",
-        redirect: "/examples/form",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'form-input',
+        name: 'ExamplesFormInputGroup',
+        redirect: '/examples/form',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesFormInput");
+            return $t('menu.examplesFormInput');
           },
-          icon: "FormOutlined",
+          icon: 'FormOutlined',
           requiresAuth: true,
           order: 2,
         },
         children: [
           {
-            path: "/examples/form",
-            name: "ExamplesForm",
-            component: () => import("@/views/examples/form/index.vue"),
+            path: '/examples/form',
+            name: 'ExamplesForm',
+            component: () => import('@/views/examples/form/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.form");
+                return $t('menu.form');
               },
-              icon: "FormOutlined",
+              icon: 'FormOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/json-input",
-            name: "ExamplesJsonInput",
-            component: () => import("@/views/examples/json-input/index.vue"),
+            path: '/examples/json-input',
+            name: 'ExamplesJsonInput',
+            component: () => import('@/views/examples/json-input/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.jsonInput");
+                return $t('menu.jsonInput');
               },
-              icon: "CodeOutlined",
+              icon: 'CodeOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/schema-form",
-            name: "ExamplesSchemaForm",
-            component: () => import("@/views/examples/schema-form/index.vue"),
+            path: '/examples/schema-form',
+            name: 'ExamplesSchemaForm',
+            component: () => import('@/views/examples/schema-form/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.schemaForm");
+                return $t('menu.schemaForm');
               },
-              icon: "FormOutlined",
+              icon: 'FormOutlined',
               requiresAuth: true,
               order: 1.5,
             },
           },
           {
-            path: "/examples/i18n-input",
-            name: "ExamplesI18nInput",
-            component: () => import("@/views/examples/i18n-input/index.vue"),
+            path: '/examples/i18n-input',
+            name: 'ExamplesI18nInput',
+            component: () => import('@/views/examples/i18n-input/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.i18nInput");
+                return $t('menu.i18nInput');
               },
-              icon: "GlobalOutlined",
+              icon: 'GlobalOutlined',
               requiresAuth: true,
               order: 3,
             },
           },
           {
-            path: "/examples/advanced-filter",
-            name: "ExamplesAdvancedFilter",
-            component: () =>
-              import("@/views/examples/scaffold/advanced-filter/index.vue"),
+            path: '/examples/advanced-filter',
+            name: 'ExamplesAdvancedFilter',
+            component: () => import('@/views/examples/scaffold/advanced-filter/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.advancedFilter");
+                return $t('menu.advancedFilter');
               },
-              icon: "ControlOutlined",
+              icon: 'ControlOutlined',
               requiresAuth: true,
               order: 4,
             },
@@ -482,58 +477,58 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "content-editors",
-        name: "ExamplesContentGroup",
-        redirect: "/examples/editor",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'content-editors',
+        name: 'ExamplesContentGroup',
+        redirect: '/examples/editor',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesContent");
+            return $t('menu.examplesContent');
           },
-          icon: "EditOutlined",
+          icon: 'EditOutlined',
           requiresAuth: true,
           order: 3,
         },
         children: [
           {
-            path: "/examples/editor",
-            name: "ExamplesEditor",
-            component: () => import("@/views/examples/editor/index.vue"),
+            path: '/examples/editor',
+            name: 'ExamplesEditor',
+            component: () => import('@/views/examples/editor/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.editor");
+                return $t('menu.editor');
               },
-              icon: "EditOutlined",
+              icon: 'EditOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/milkdown",
-            name: "ExamplesMilkdown",
-            component: () => import("@/views/examples/milkdown/index.vue"),
+            path: '/examples/milkdown',
+            name: 'ExamplesMilkdown',
+            component: () => import('@/views/examples/milkdown/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.milkdown");
+                return $t('menu.milkdown');
               },
-              icon: "FileMarkdownOutlined",
+              icon: 'FileMarkdownOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/code-editor",
-            name: "ExamplesCodeEditor",
-            component: () => import("@/views/examples/code-editor/index.vue"),
+            path: '/examples/code-editor',
+            name: 'ExamplesCodeEditor',
+            component: () => import('@/views/examples/code-editor/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.codeEditor");
+                return $t('menu.codeEditor');
               },
-              icon: "CodeOutlined",
+              icon: 'CodeOutlined',
               requiresAuth: true,
               order: 3,
             },
@@ -541,184 +536,184 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "basic-interaction",
-        name: "ExamplesInteractionGroup",
-        redirect: "/examples/table",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'basic-interaction',
+        name: 'ExamplesInteractionGroup',
+        redirect: '/examples/table',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesInteraction");
+            return $t('menu.examplesInteraction');
           },
-          icon: "AppstoreAddOutlined",
+          icon: 'AppstoreAddOutlined',
           requiresAuth: true,
           order: 4,
         },
         children: [
           {
-            path: "/examples/table",
-            name: "ExamplesTable",
-            component: () => import("@/views/examples/table/index.vue"),
+            path: '/examples/table',
+            name: 'ExamplesTable',
+            component: () => import('@/views/examples/table/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.table");
+                return $t('menu.table');
               },
-              icon: "TableOutlined",
+              icon: 'TableOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/vxe-table",
-            name: "ExamplesVxeTable",
-            component: () => import("@/views/examples/vxe-table/index.vue"),
+            path: '/examples/vxe-table',
+            name: 'ExamplesVxeTable',
+            component: () => import('@/views/examples/vxe-table/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.vxeTable");
+                return $t('menu.vxeTable');
               },
-              icon: "TableOutlined",
+              icon: 'TableOutlined',
               requiresAuth: true,
               order: 1.5,
             },
           },
           {
-            path: "/examples/modal",
-            name: "ExamplesModal",
-            component: () => import("@/views/examples/modal/index.vue"),
+            path: '/examples/modal',
+            name: 'ExamplesModal',
+            component: () => import('@/views/examples/modal/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.modal");
+                return $t('menu.modal');
               },
-              icon: "ExpandOutlined",
+              icon: 'ExpandOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/icon",
-            name: "ExamplesIcon",
-            component: () => import("@/views/examples/icon/index.vue"),
+            path: '/examples/icon',
+            name: 'ExamplesIcon',
+            component: () => import('@/views/examples/icon/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.icon");
+                return $t('menu.icon');
               },
-              icon: "SmileOutlined",
+              icon: 'SmileOutlined',
               requiresAuth: true,
               order: 3,
             },
           },
           {
-            path: "/examples/spin",
-            name: "ExamplesSpin",
-            component: () => import("@/views/examples/spin/index.vue"),
+            path: '/examples/spin',
+            name: 'ExamplesSpin',
+            component: () => import('@/views/examples/spin/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.spin");
+                return $t('menu.spin');
               },
-              icon: "LoadingOutlined",
+              icon: 'LoadingOutlined',
               requiresAuth: true,
               order: 4,
             },
           },
           {
-            path: "/examples/captcha",
-            name: "ExamplesCaptcha",
-            component: () => import("@/views/examples/captcha/index.vue"),
+            path: '/examples/captcha',
+            name: 'ExamplesCaptcha',
+            component: () => import('@/views/examples/captcha/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.captcha");
+                return $t('menu.captcha');
               },
-              icon: "SafetyCertificateOutlined",
+              icon: 'SafetyCertificateOutlined',
               requiresAuth: true,
               order: 5,
             },
           },
           {
-            path: "/examples/watermark",
-            name: "ExamplesWatermark",
-            component: () => import("@/views/examples/watermark/index.vue"),
+            path: '/examples/watermark',
+            name: 'ExamplesWatermark',
+            component: () => import('@/views/examples/watermark/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.watermark");
+                return $t('menu.watermark');
               },
-              icon: "HighlightOutlined",
+              icon: 'HighlightOutlined',
               requiresAuth: true,
               order: 6,
             },
           },
           {
-            path: "/examples/splitter",
-            name: "ExamplesSplitter",
-            component: () => import("@/views/examples/splitter/index.vue"),
+            path: '/examples/splitter',
+            name: 'ExamplesSplitter',
+            component: () => import('@/views/examples/splitter/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.splitter");
+                return $t('menu.splitter');
               },
-              icon: "ColumnHeightOutlined",
+              icon: 'ColumnHeightOutlined',
               requiresAuth: true,
               order: 7,
             },
           },
           {
-            path: "/examples/tour",
-            name: "ExamplesTour",
-            component: () => import("@/views/examples/tour/index.vue"),
+            path: '/examples/tour',
+            name: 'ExamplesTour',
+            component: () => import('@/views/examples/tour/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.tour");
+                return $t('menu.tour');
               },
-              icon: "CompassOutlined",
+              icon: 'CompassOutlined',
               requiresAuth: true,
               order: 8,
             },
           },
           {
-            path: "/examples/qrcode",
-            name: "ExamplesQRCode",
-            component: () => import("@/views/examples/qrcode/index.vue"),
+            path: '/examples/qrcode',
+            name: 'ExamplesQRCode',
+            component: () => import('@/views/examples/qrcode/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.qrcode");
+                return $t('menu.qrcode');
               },
-              icon: "QrcodeOutlined",
+              icon: 'QrcodeOutlined',
               requiresAuth: true,
               order: 9,
             },
           },
           {
-            path: "/examples/segmented",
-            name: "ExamplesSegmented",
-            component: () => import("@/views/examples/segmented/index.vue"),
+            path: '/examples/segmented',
+            name: 'ExamplesSegmented',
+            component: () => import('@/views/examples/segmented/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.segmented");
+                return $t('menu.segmented');
               },
-              icon: "AppstoreOutlined",
+              icon: 'AppstoreOutlined',
               requiresAuth: true,
               order: 10,
             },
           },
           {
-            path: "/examples/color-picker",
-            name: "ExamplesColorPicker",
-            component: () => import("@/views/examples/color-picker/index.vue"),
+            path: '/examples/color-picker',
+            name: 'ExamplesColorPicker',
+            component: () => import('@/views/examples/color-picker/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.colorPicker");
+                return $t('menu.colorPicker');
               },
-              icon: "BgColorsOutlined",
+              icon: 'BgColorsOutlined',
               requiresAuth: true,
               order: 11,
             },
@@ -726,61 +721,58 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "business-scaffold",
-        name: "ExamplesBusinessScaffoldGroup",
-        redirect: "/examples/upload-system",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'business-scaffold',
+        name: 'ExamplesBusinessScaffoldGroup',
+        redirect: '/examples/upload-system',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesBusinessScaffold");
+            return $t('menu.examplesBusinessScaffold');
           },
-          icon: "ProfileOutlined",
+          icon: 'ProfileOutlined',
           requiresAuth: true,
           order: 5,
         },
         children: [
           {
-            path: "/examples/upload-system",
-            name: "ExamplesUploadSystem",
-            component: () =>
-              import("@/views/examples/scaffold/upload-system/index.vue"),
+            path: '/examples/upload-system',
+            name: 'ExamplesUploadSystem',
+            component: () => import('@/views/examples/scaffold/upload-system/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.uploadSystem");
+                return $t('menu.uploadSystem');
               },
-              icon: "CloudUploadOutlined",
+              icon: 'CloudUploadOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/state-cache",
-            name: "ExamplesStateCache",
-            component: () =>
-              import("@/views/examples/scaffold/state-cache/index.vue"),
+            path: '/examples/state-cache',
+            name: 'ExamplesStateCache',
+            component: () => import('@/views/examples/scaffold/state-cache/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.stateCache");
+                return $t('menu.stateCache');
               },
-              icon: "DatabaseOutlined",
+              icon: 'DatabaseOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/import-export",
-            name: "ExamplesImportExport",
-            component: () =>
-              import("@/views/examples/scaffold/import-export/index.vue"),
+            path: '/examples/import-export',
+            name: 'ExamplesImportExport',
+            component: () => import('@/views/examples/scaffold/import-export/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.importExport");
+                return $t('menu.importExport');
               },
-              icon: "FileTextOutlined",
+              icon: 'FileTextOutlined',
               requiresAuth: true,
               order: 3,
             },
@@ -788,75 +780,72 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "security-engineering",
-        name: "ExamplesSecurityEngineeringGroup",
-        redirect: "/examples/request-auth",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'security-engineering',
+        name: 'ExamplesSecurityEngineeringGroup',
+        redirect: '/examples/request-auth',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesSecurityEngineering");
+            return $t('menu.examplesSecurityEngineering');
           },
-          icon: "SafetyOutlined",
+          icon: 'SafetyOutlined',
           requiresAuth: true,
           order: 6,
         },
         children: [
           {
-            path: "/examples/request-auth",
-            name: "ExamplesRequestAuth",
-            component: () =>
-              import("@/views/examples/scaffold/request-auth/index.vue"),
+            path: '/examples/request-auth',
+            name: 'ExamplesRequestAuth',
+            component: () => import('@/views/examples/scaffold/request-auth/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.requestAuth");
+                return $t('menu.requestAuth');
               },
-              icon: "SafetyOutlined",
+              icon: 'SafetyOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/rbac-flow",
-            name: "ExamplesRbacFlow",
-            component: () => import("@/views/examples/scaffold/rbac/index.vue"),
+            path: '/examples/rbac-flow',
+            name: 'ExamplesRbacFlow',
+            component: () => import('@/views/examples/scaffold/rbac/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.rbacFlow");
+                return $t('menu.rbacFlow');
               },
-              icon: "SafetyCertificateOutlined",
+              icon: 'SafetyCertificateOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/observability",
-            name: "ExamplesObservability",
-            component: () =>
-              import("@/views/examples/scaffold/observability/index.vue"),
+            path: '/examples/observability',
+            name: 'ExamplesObservability',
+            component: () => import('@/views/examples/scaffold/observability/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.observability");
+                return $t('menu.observability');
               },
-              icon: "LineChartOutlined",
+              icon: 'LineChartOutlined',
               requiresAuth: true,
               order: 3,
             },
           },
           {
-            path: "/examples/testing",
-            name: "ExamplesTesting",
-            component: () =>
-              import("@/views/examples/scaffold/testing/index.vue"),
+            path: '/examples/testing',
+            name: 'ExamplesTesting',
+            component: () => import('@/views/examples/scaffold/testing/index.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.testing");
+                return $t('menu.testing');
               },
-              icon: "CheckCircleOutlined",
+              icon: 'CheckCircleOutlined',
               requiresAuth: true,
               order: 4,
             },
@@ -864,61 +853,59 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "integration-navigation",
-        name: "ExamplesIntegrationGroup",
-        redirect: "/examples/external/iframe/typescript",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'integration-navigation',
+        name: 'ExamplesIntegrationGroup',
+        redirect: '/examples/external/iframe/typescript',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesIntegration");
+            return $t('menu.examplesIntegration');
           },
-          icon: "LinkOutlined",
+          icon: 'LinkOutlined',
           requiresAuth: true,
           order: 7,
         },
         children: [
           {
-            path: "iframe",
-            name: "ExamplesExternalIframe",
-            redirect: "/examples/external/iframe/typescript",
-            component: () => import("@/components/RouteView.vue"),
+            path: 'iframe',
+            name: 'ExamplesExternalIframe',
+            redirect: '/examples/external/iframe/typescript',
+            component: () => import('@/components/RouteView.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.externalIframe");
+                return $t('menu.externalIframe');
               },
-              icon: "AppstoreAddOutlined",
+              icon: 'AppstoreAddOutlined',
               requiresAuth: true,
               order: 1,
             },
             children: [
               {
-                path: "/examples/external/iframe/typescript",
-                name: "ExamplesExternalIframeTypescript",
-                component: () =>
-                  import("@/views/examples/external/iframe/typescript.vue"),
+                path: '/examples/external/iframe/typescript',
+                name: 'ExamplesExternalIframeTypescript',
+                component: () => import('@/views/examples/external/iframe/typescript.vue'),
                 meta: {
                   /** @returns 当前语言的路由标题。 */
                   get title() {
-                    return $t("menu.externalTypescript");
+                    return $t('menu.externalTypescript');
                   },
-                  icon: "CodeOutlined",
+                  icon: 'CodeOutlined',
                   requiresAuth: true,
                   order: 1,
                 },
               },
               {
-                path: "/examples/external/iframe/antdv-next",
-                name: "ExamplesExternalIframeAntdvNext",
-                component: () =>
-                  import("@/views/examples/external/iframe/antdv-next.vue"),
+                path: '/examples/external/iframe/antdv-next',
+                name: 'ExamplesExternalIframeAntdvNext',
+                component: () => import('@/views/examples/external/iframe/antdv-next.vue'),
                 meta: {
                   /** @returns 当前语言的路由标题。 */
                   get title() {
-                    return $t("menu.externalAntdvNext");
+                    return $t('menu.externalAntdvNext');
                   },
-                  icon: "AntDesignOutlined",
+                  icon: 'AntDesignOutlined',
                   requiresAuth: true,
                   order: 2,
                 },
@@ -926,48 +913,46 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
             ],
           },
           {
-            path: "link",
-            name: "ExamplesExternalLink",
-            component: () => import("@/components/RouteView.vue"),
+            path: 'link',
+            name: 'ExamplesExternalLink',
+            component: () => import('@/components/RouteView.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.externalLink");
+                return $t('menu.externalLink');
               },
-              icon: "LinkOutlined",
+              icon: 'LinkOutlined',
               requiresAuth: true,
               order: 2,
             },
             children: [
               {
-                path: "/examples/external/link/vite",
-                name: "ExamplesExternalLinkVite",
-                component: () =>
-                  import("@/views/examples/external/link/vite.vue"),
+                path: '/examples/external/link/vite',
+                name: 'ExamplesExternalLinkVite',
+                component: () => import('@/views/examples/external/link/vite.vue'),
                 meta: {
                   /** @returns 当前语言的路由标题。 */
                   get title() {
-                    return $t("menu.externalVite");
+                    return $t('menu.externalVite');
                   },
-                  icon: "ThunderboltOutlined",
+                  icon: 'ThunderboltOutlined',
                   requiresAuth: true,
-                  externalLink: "https://vite.dev",
+                  externalLink: 'https://vite.dev',
                   order: 1,
                 },
               },
               {
-                path: "/examples/external/link/vue",
-                name: "ExamplesExternalLinkVue",
-                component: () =>
-                  import("@/views/examples/external/link/vue.vue"),
+                path: '/examples/external/link/vue',
+                name: 'ExamplesExternalLinkVue',
+                component: () => import('@/views/examples/external/link/vue.vue'),
                 meta: {
                   /** @returns 当前语言的路由标题。 */
                   get title() {
-                    return $t("menu.externalVue");
+                    return $t('menu.externalVue');
                   },
-                  icon: "CoffeeOutlined",
+                  icon: 'CoffeeOutlined',
                   requiresAuth: true,
-                  externalLink: "https://vuejs.org",
+                  externalLink: 'https://vuejs.org',
                   order: 2,
                 },
               },
@@ -976,58 +961,58 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
         ],
       },
       {
-        path: "exception-pages",
-        name: "ExamplesExceptionGroup",
-        redirect: "/examples/exception/403",
-        component: () => import("@/components/RouteView.vue"),
+        path: 'exception-pages',
+        name: 'ExamplesExceptionGroup',
+        redirect: '/examples/exception/403',
+        component: () => import('@/components/RouteView.vue'),
         meta: {
           /** @returns 当前语言的路由标题。 */
           get title() {
-            return $t("menu.examplesExceptionPages");
+            return $t('menu.examplesExceptionPages');
           },
-          icon: "WarningOutlined",
+          icon: 'WarningOutlined',
           requiresAuth: true,
           order: 8,
         },
         children: [
           {
-            path: "/examples/exception/403",
-            name: "ExamplesException403",
-            component: () => import("@/views/examples/exception/403.vue"),
+            path: '/examples/exception/403',
+            name: 'ExamplesException403',
+            component: () => import('@/views/examples/exception/403.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.exception403");
+                return $t('menu.exception403');
               },
-              icon: "StopOutlined",
+              icon: 'StopOutlined',
               requiresAuth: true,
               order: 1,
             },
           },
           {
-            path: "/examples/exception/404",
-            name: "ExamplesException404",
-            component: () => import("@/views/examples/exception/404.vue"),
+            path: '/examples/exception/404',
+            name: 'ExamplesException404',
+            component: () => import('@/views/examples/exception/404.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.exception404");
+                return $t('menu.exception404');
               },
-              icon: "FileUnknownOutlined",
+              icon: 'FileUnknownOutlined',
               requiresAuth: true,
               order: 2,
             },
           },
           {
-            path: "/examples/exception/500",
-            name: "ExamplesException500",
-            component: () => import("@/views/examples/exception/500.vue"),
+            path: '/examples/exception/500',
+            name: 'ExamplesException500',
+            component: () => import('@/views/examples/exception/500.vue'),
             meta: {
               /** @returns 当前语言的路由标题。 */
               get title() {
-                return $t("menu.exception500");
+                return $t('menu.exception500');
               },
-              icon: "BugOutlined",
+              icon: 'BugOutlined',
               requiresAuth: true,
               order: 3,
             },
@@ -1042,13 +1027,13 @@ export const asyncRoutes: AppRouteRecordRaw[] = [
  * Catch-all route
  */
 export const notFoundRoute: AppRouteRecordRaw = {
-  path: "/:pathMatch(.*)*",
-  name: "NotFoundCatchAll",
-  component: () => import("@/views/error/404.vue"),
+  path: '/:pathMatch(.*)*',
+  name: 'NotFoundCatchAll',
+  component: () => import('@/views/error/404.vue'),
   meta: {
     /** @returns 当前语言的路由标题。 */
     get title() {
-      return $t("error.404");
+      return $t('error.404');
     },
     // Before login, this can also match a dynamic route that is not registered yet.
     requiresAuth: true,

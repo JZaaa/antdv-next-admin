@@ -454,8 +454,9 @@ async function run(): Promise<void> {
       await settle();
       const observed = {
         firstRowId: local.grid!.getData()[0]?.id,
-        titles: Array.from(document.querySelectorAll('.schema-grid__title'), (element) =>
-          element.textContent,
+        titles: Array.from(
+          document.querySelectorAll('.schema-grid__title'),
+          (element) => element.textContent,
         ),
       };
       assert(
@@ -470,8 +471,8 @@ async function run(): Promise<void> {
     assert(document.body.textContent?.includes('State title'), 'title removal fallback');
   });
   await test('props-only-add-update-clear-remove', async () => {
-    const element = local.grid!
-      .getRefMaps()
+    const element = local
+      .grid!.getRefMaps()
       .refTable.value?.getRefMaps()
       .refElem.value?.closest('.schema-grid');
     assert(element, 'local grid element missing');

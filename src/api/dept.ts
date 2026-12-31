@@ -1,33 +1,27 @@
-import type { ApiResponse } from "@/types/api";
-import type { Department, DeptQueryParams } from "@/types/dept";
+import type { ApiResponse } from '@/types/api';
+import type { Department, DeptQueryParams } from '@/types/dept';
 
-import { request } from "@/utils/request";
+import { request } from '@/utils/request';
 
 /**
  * 获取部门树
  */
-export function getDeptTree(
-  params?: DeptQueryParams,
-): Promise<ApiResponse<Department[]>> {
-  return request.get("/dept/tree", { params });
+export function getDeptTree(params?: DeptQueryParams): Promise<ApiResponse<Department[]>> {
+  return request.get('/dept/tree', { params });
 }
 
 /**
  * 获取部门列表（扁平）
  */
-export function getDeptList(
-  params?: DeptQueryParams,
-): Promise<ApiResponse<Department[]>> {
-  return request.get("/dept/list", { params });
+export function getDeptList(params?: DeptQueryParams): Promise<ApiResponse<Department[]>> {
+  return request.get('/dept/list', { params });
 }
 
 /**
  * 创建部门
  */
-export function createDept(
-  data: Partial<Department>,
-): Promise<ApiResponse<Department>> {
-  return request.post("/dept", data);
+export function createDept(data: Partial<Department>): Promise<ApiResponse<Department>> {
+  return request.post('/dept', data);
 }
 
 /**
