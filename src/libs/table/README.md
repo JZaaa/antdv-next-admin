@@ -52,7 +52,7 @@ const [Grid, api] = useVxeGrid<Row, Search>({
 复制整个 `src/libs/table` 目录，从复制后的 `table/index.ts` 导入。安装显式依赖：
 
 ```sh
-pnpm add vue@3.5.44 antdv-next@1.9.0 dayjs@1.11.23 vxe-table@4.24.17 vxe-pc-ui@4.22.2 @vxe-ui/core@4.5.18 xe-utils@4.4.2
+pnpm add vue@3.5.48 antdv-next@1.9.0 dayjs@1.11.23 vxe-table@4.24.17 vxe-pc-ui@4.22.2 @vxe-ui/core@4.5.18 xe-utils@4.4.2
 ```
 
 使用 Vue SFC/CSS 构建工具；需 Sass 编译 VXE 主题变量样式，例如 `pnpm add -D sass`。JS/CSS target 均设为 `chrome100`。不需要项目别名、Tailwind、全局组件、router、Pinia、HTTP 客户端或 Form 引擎。库自身导入组件与必要样式。
