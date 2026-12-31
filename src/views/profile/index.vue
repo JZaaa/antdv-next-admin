@@ -135,7 +135,7 @@
           </a-form>
 
           <a-alert
-            :message="$t('profile.passwordTip')"
+            :title="$t('profile.passwordTip')"
             type="info"
             show-icon
             style="margin-top: 16px"

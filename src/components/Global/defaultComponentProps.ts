@@ -5,8 +5,6 @@ import { defineAsyncComponent, defineComponent, h } from 'vue';
 
 import { appDefaultSettings } from '@/settings';
 
-type AttrMap = Record<string, unknown>;
-
 const withAllowClearDefault = (
   name: string,
   component: Component,
@@ -17,10 +15,8 @@ const withAllowClearDefault = (
     inheritAttrs: false,
     setup(_, { attrs, slots }) {
       return () => {
-        const props = attrs as AttrMap;
-        const allowClear = props.allowClear ?? getDefaultAllowClear();
-
-        return h(component, { ...props, allowClear }, slots);
+        const allowClear = attrs.allowClear ?? attrs['allow-clear'] ?? getDefaultAllowClear();
+        return h(component, { ...attrs, allowClear }, slots);
       };
     },
   });
@@ -69,8 +65,8 @@ const RangePickerWithDefaults = withAllowClearDefault(
   () => appDefaultSettings.datePicker.allowClear,
 );
 
-export const registerDefaultComponentProps = (app: App) => {
+export function registerDefaultComponentProps(app: App): void {
   app.component('ASelect', SelectWithDefaults);
   app.component('ADatePicker', DatePickerWithDefaults);
   app.component('ARangePicker', RangePickerWithDefaults);
-};
+}

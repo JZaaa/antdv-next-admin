@@ -6,7 +6,7 @@
         {{ $t('examples.i18nInput.description') }}
       </p>
 
-      <a-divider orientation="left">{{ $t('common.basicUsage') }}</a-divider>
+      <a-divider title-placement="start">{{ $t('common.basicUsage') }}</a-divider>
 
       <a-form :model="formState" layout="vertical">
         <a-form-item :label="$t('examples.i18nInput.productName')">
@@ -25,7 +25,7 @@
           />
         </a-form-item>
 
-        <a-divider orientation="left">{{ $t('common.advancedUsage') }}</a-divider>
+        <a-divider title-placement="start">{{ $t('common.advancedUsage') }}</a-divider>
 
         <a-form-item :label="$t('examples.i18nInput.stringFormat')">
           <div class="hint">{{ $t('examples.i18nInput.stringFormatHint') }}</div>
@@ -52,13 +52,13 @@
         </a-form-item>
       </a-form>
 
-      <a-divider orientation="left">{{ $t('common.preview') }}</a-divider>
+      <a-divider title-placement="start">{{ $t('common.preview') }}</a-divider>
 
       <a-card :title="$t('examples.i18nInput.dataPreview')" size="small">
         <pre class="json-preview">{{ JSON.stringify(formState, null, 2) }}</pre>
       </a-card>
 
-      <a-divider orientation="left">{{ $t('examples.i18nInput.valueType') }}</a-divider>
+      <a-divider title-placement="start">{{ $t('examples.i18nInput.valueType') }}</a-divider>
 
       <a-space>
         <a-button @click="toggleValueType">

@@ -44,7 +44,7 @@
         <a-tab-pane key="format" :tab="$t('exampleColorPicker.formatTab')">
           <div class="demo-section">
             <h4>{{ $t('exampleColorPicker.formatSupport') }}</h4>
-            <a-space direction="vertical" :size="16">
+            <a-space orientation="vertical" :size="16">
               <div class="format-item">
                 <span>HEX:</span>
                 <a-color-picker v-model:value="hexColor" format="hex" />

@@ -5,7 +5,7 @@
     :ok-text="$t('updateCheck.refresh')"
     :cancel-text="$t('updateCheck.later')"
     :closable="false"
-    :mask-closable="false"
+    :mask="{ closable: false }"
     :keyboard="false"
     @ok="refreshPage"
     @cancel="closeNotice"

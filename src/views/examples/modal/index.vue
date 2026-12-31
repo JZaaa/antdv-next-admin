@@ -72,8 +72,7 @@
       v-model:open="modalOpen"
       :title="$t('exampleModal.modalTitle')"
       :width="modalWidth"
-      :mask="mask"
-      :mask-closable="maskClosable"
+      :mask="{ enabled: mask, closable: maskClosable }"
       :keyboard="keyboard"
       :draggable="draggable"
       :resizable="resizable"
@@ -84,7 +83,7 @@
       <a-alert
         type="info"
         show-icon
-        :message="$t('exampleModal.hint')"
+        :title="$t('exampleModal.hint')"
         style="margin-bottom: 16px"
       />
 

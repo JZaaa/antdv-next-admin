@@ -45,8 +45,8 @@ Pages 构建通过命令行 `--base=/antdv-next-admin/` 设置仓库子路径。
 
 ```bash
 # 1. 构建项目
-npm run build:demo -- --base=/antdv-next-admin/
-npm run check:compat:dist
+pnpm run build:demo --base=/antdv-next-admin/
+pnpm run check:compat:dist
 
 # 2. 进入构建目录
 cd dist

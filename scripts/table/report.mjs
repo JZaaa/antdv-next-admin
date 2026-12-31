@@ -118,7 +118,6 @@ const baseline = {
     dependencyNames.map((name) => [name, pkg.dependencies[name]]),
   ),
   targetLocks: {
-    npm: await hashFile(join(root, 'package-lock.json')),
     pnpm: await hashFile(join(root, 'pnpm-lock.yaml')),
   },
   artifacts,

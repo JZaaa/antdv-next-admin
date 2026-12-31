@@ -8,6 +8,8 @@
 
 组件库从 `antdv-next` 导入，图标使用项目已有的图标封装或 `@antdv-next/icons`。新增功能前先检查现有组件、组合式函数和工具函数，避免重复实现。
 
+涉及 antdv-next 组件开发或迁移时，先阅读[官方 Agent 指南](https://antdv-next.com/docs/vue/for-agents-cn.md)和 [antdv 技能说明](https://raw.githubusercontent.com/antdv-next/cli/main/skills/antdv/SKILL.md)。项目技能由 `skills-lock.json` 记录。使用 `pnpm list antdv-next --depth=0` 确认安装版本，再用 `antdv info Select --ver 1.9.0 --format json` 和 `antdv demo Select basic --format json` 查询相应组件。弃用项以当前版本的类型声明与[升级说明](docs/antdv-next-1.9.0-audit.md)为准。
+
 ## 目录与职责
 
 | 目录或文件 | 职责 |
@@ -35,28 +37,28 @@
 
 ## 开发与检查命令
 
-CI 使用 `pnpm-lock.yaml` 安装依赖，本地需要复现 CI 时运行 `pnpm install --frozen-lockfile`。已有依赖时，可直接使用下面的 `npm run` 命令。调整依赖时遵循仓库锁文件约定，避免无关的锁文件变化。
+项目统一使用 pnpm，版本由 `package.json` 的 `packageManager` 指定。本地和 CI 使用 `pnpm install --frozen-lockfile` 安装依赖。调整依赖时只维护 `pnpm-lock.yaml`。
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run dev` | 启动开发服务，默认地址为 `http://localhost:3000` |
-| `npm run type-check` | 使用 vue-tsc 检查应用，再使用 tsc 检查 Node 与构建配置；不自动修复 |
-| `npm run lint` | 使用 Oxlint 检查 `src/` 和 `mock/` |
-| `npm run lint:fix` | 自动修复可修复的 Lint 问题 |
-| `npm run format` | 使用 Oxfmt 格式化 `src/` 和 `mock/` |
-| `npm run format:check` | 检查上述目录的格式 |
-| `npm run test:unit` | 以监听模式运行单元测试 |
-| `npm run test:unit:run` | 运行一次全部单元测试 |
-| `npm run build` | 生产构建，输出到 `dist/`，不包含类型检查 |
-| `npm run build:check` | 类型检查通过后执行生产构建 |
-| `npm run build:demo` | 静态演示构建，启用浏览器端模拟接口 |
-| `npm run build:demo:check` | 类型检查通过后执行演示构建 |
-| `npm run preview` | 预览已有构建产物 |
-| `npm run check:compat` | 检查 Chrome 100 构建配置及部分高风险源码用法 |
-| `npm run check:compat:dist` | 在兼容检查基础上检查 `dist/` 中的 CSS，需先构建 |
-| `npm run check:ci` | 依次执行兼容、类型、Lint、全部单测、生产及 Demo 构建，并检查两次构建的 CSS |
+| `pnpm run dev` | 启动开发服务，默认地址为 `http://localhost:3000` |
+| `pnpm run type-check` | 使用 vue-tsc 检查应用，再使用 tsc 检查 Node 与构建配置；不自动修复 |
+| `pnpm run lint` | 使用 Oxlint 检查 `src/` 和 `mock/` |
+| `pnpm run lint:fix` | 自动修复可修复的 Lint 问题 |
+| `pnpm run format` | 使用 Oxfmt 格式化 `src/` 和 `mock/` |
+| `pnpm run format:check` | 检查上述目录的格式 |
+| `pnpm run test:unit` | 以监听模式运行单元测试 |
+| `pnpm run test:unit:run` | 运行一次全部单元测试 |
+| `pnpm run build` | 生产构建，输出到 `dist/`，不包含类型检查 |
+| `pnpm run build:check` | 类型检查通过后执行生产构建 |
+| `pnpm run build:demo` | 静态演示构建，启用浏览器端模拟接口 |
+| `pnpm run build:demo:check` | 类型检查通过后执行演示构建 |
+| `pnpm run preview` | 预览已有构建产物 |
+| `pnpm run check:compat` | 检查 Chrome 100 构建配置及部分高风险源码用法 |
+| `pnpm run check:compat:dist` | 在兼容检查基础上检查 `dist/` 中的 CSS，需先构建 |
+| `pnpm run check:ci` | 依次执行兼容、类型、Lint、全部单测、生产及 Demo 构建，并检查两次构建的 CSS |
 
-`check:ci` 最后留下的是 Demo 产物。部署真实后端版本前，应重新执行 `npm run build` 和 `npm run check:compat:dist`。
+`check:ci` 最后留下的是 Demo 产物。部署真实后端版本前，应重新执行 `pnpm run build` 和 `pnpm run check:compat:dist`。
 
 表单、表格的实验页、独立复制验证、浏览器回归和性能报告使用专项脚本，执行顺序及环境要求见 `scripts/README.md`。完整应用构建会清空 `dist/`，应先构建主项目，再生成实验页和独立宿主，避免覆盖待验收产物。
 
@@ -142,7 +144,7 @@ import { useAuthStore } from '@/stores/auth';
 
 - 保持 Vite 的 `build.target` 和 `build.cssTarget` 为 `chrome100`，Browserslist 与此一致，Tailwind 保持已验证的 3.x。
 - 新 API 或 CSS 特性不受 Chrome 100 支持时，改用兼容写法，或提供经过验证的降级方案、polyfill。
-- 执行 `npm run check:compat`；构建后执行 `npm run check:compat:dist`。
+- 执行 `pnpm run check:compat`；构建后执行 `pnpm run check:compat:dist`。
 - 确需例外时，在 `scripts/compat/chrome100-exceptions.json` 中精确记录命中代码、原因及降级依据，并清理过期例外。
 - 自动检查不能覆盖所有依赖运行时代码、动态 API 和 CSS-in-JS。依赖升级、主题或关键组件变化后，仍需在真实 Chrome 100 上回归。
 
@@ -159,12 +161,12 @@ Vitest 已安装并配置，`tests/unit/**/*.spec.ts` 是可运行测试，不�
 **创建提交或 PR 前，必须通过：**
 
 ```bash
-npm run type-check
-npm run lint
-npm run build
+pnpm run type-check
+pnpm run lint
+pnpm run build
 ```
 
-代码行为变化还应运行相关单测；兼容性检查按上一节执行；认证或 RBAC 修改必须完成双账号人工验证。需要完整本地检查时运行 `npm run check:ci`。注意当前 Build 和 Pages 工作流排除了 `**/*form*.spec.ts`，本地 `test:unit:run` 和 `check:ci` 仍运行全部单测；修改表单时不要仅凭远端 CI 通过判断测试已覆盖。
+代码行为变化还应运行相关单测；兼容性检查按上一节执行；认证或 RBAC 修改必须完成双账号人工验证。需要完整本地检查时运行 `pnpm run check:ci`。注意当前 Build 和 Pages 工作流排除了 `**/*form*.spec.ts`，本地 `test:unit:run` 和 `check:ci` 仍运行全部单测；修改表单时不要仅凭远端 CI 通过判断测试已覆盖。
 
 提交信息采用 Conventional Commits：
 

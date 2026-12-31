@@ -1,11 +1,11 @@
 {
   "status": "validated",
   "validation": {
-    "date": "2026-10-28",
+    "date": "2026-12-31",
     "browser": "Chrome 100.0.4896.0",
     "tableScenarios": 46,
     "exampleScenariosPerRole": 14,
-    "projectUnitTests": 343,
+    "projectUnitTests": 347,
     "standaloneHosts": ["table", "table+form+bridge"],
     "report": "docs/spec/vxe-table-project-checks.json",
     "browserReports": [
@@ -23,8 +23,8 @@
   },
   "minimumBrowser": "Chrome 100",
   "dependencies": {
-    "vue": "3.5.43",
-    "antdv-next": "1.6.0",
+    "vue": "3.5.44",
+    "antdv-next": "1.9.0",
     "dayjs": "1.11.23",
     "vxe-table": "4.23.12",
     "vxe-pc-ui": "4.20.33",

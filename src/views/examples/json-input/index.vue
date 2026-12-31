@@ -6,7 +6,7 @@
         {{ $t("examples.jsonInput.description") }}
       </p>
 
-      <a-divider orientation="left">{{ $t("common.basicUsage") }}</a-divider>
+      <a-divider title-placement="start">{{ $t("common.basicUsage") }}</a-divider>
 
       <a-form :model="formState" layout="vertical">
         <a-form-item :label="$t('examples.jsonInput.userConfig')">
@@ -31,7 +31,7 @@
           />
         </a-form-item>
 
-        <a-divider orientation="left">{{
+        <a-divider title-placement="start">{{
           $t("common.advancedUsage")
         }}</a-divider>
 
@@ -73,7 +73,7 @@
         </a-form-item>
       </a-form>
 
-      <a-divider orientation="left">{{ $t("common.preview") }}</a-divider>
+      <a-divider title-placement="start">{{ $t("common.preview") }}</a-divider>
 
       <a-card title="Data Preview" size="small">
         <pre class="json-preview">{{ JSON.stringify(formState, null, 2) }}</pre>

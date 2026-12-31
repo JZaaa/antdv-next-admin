@@ -89,7 +89,7 @@
           </a-tooltip>
 
           <!-- Divider -->
-          <a-divider type="vertical" style="height: 20px; margin: 0 4px" />
+          <a-divider orientation="vertical" style="height: 20px; margin: 0 4px" />
         </template>
 
         <!-- Mobile: More menu (three dots) -->

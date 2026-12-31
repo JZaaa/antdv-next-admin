@@ -13,8 +13,8 @@
     "cssTarget": "chrome100"
   },
   "testedDependencies": {
-    "vue": "3.5.43",
-    "antdv-next": "1.6.0",
+    "vue": "3.5.44",
+    "antdv-next": "1.9.0",
     "dayjs": "1.11.23",
     "@tanstack/vue-form": "1.33.5",
     "@tanstack/store": "0.11.2",

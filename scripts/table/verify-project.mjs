@@ -9,7 +9,7 @@ const results = [];
 const checks = [
   ['type-check'],
   ['lint'],
-  ['test:unit:run', '--', '--maxWorkers=1'],
+  ['test:unit:run', '--maxWorkers=1'],
   ['build'],
   ['check:compat:dist'],
   ['build:demo'],
@@ -20,7 +20,7 @@ const checks = [
 for (const [script, ...args] of checks) {
   const started = Date.now();
   const result = spawnSync(
-    process.platform === 'win32' ? 'npm.cmd' : 'npm',
+    process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
     ['run', script, ...args],
     {
       cwd: root,
@@ -33,7 +33,7 @@ for (const [script, ...args] of checks) {
   const log = `vxe-table-check-${results.length + 1}-${script.replaceAll(':', '-')}.log`;
   await writeFile(join(root, 'docs/spec', log), (result.stdout ?? '') + (result.stderr ?? ''));
   results.push({
-    command: `npm run ${script} ${args.join(' ')}`.trim(),
+    command: `pnpm run ${script} ${args.join(' ')}`.trim(),
     exitCode: result.status,
     elapsedMs: Date.now() - started,
     log,

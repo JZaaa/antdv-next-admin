@@ -67,7 +67,7 @@
     >
       <template #before-form>
         <a-alert v-if="currentParentName" type="info" show-icon style="margin-bottom: 12px">
-          <template #message> {{ $t('permission.parentMenu') }}：{{ currentParentName }} </template>
+          <template #title> {{ $t('permission.parentMenu') }}：{{ currentParentName }} </template>
         </a-alert>
       </template>
     </SchemaFormModal>

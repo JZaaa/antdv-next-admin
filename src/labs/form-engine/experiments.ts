@@ -293,11 +293,23 @@ export async function runExperiments(
         await until(() => f.notifications.validations === 1, 'B validation completed');
         const afterB = [...f.api.getFieldError('field')];
         deferred.calls[0]!.settle(oldFails ? 'A invalid' : undefined);
-        await until(() => f.notifications.validations === 2, 'A validation completed');
+        // 过期的 A 不再派发 validate，等其 Promise 回调和 Vue 更新完成后检查最终状态。
+        await delay(0);
+        await nextTick();
         const finalErrors = f.api.getFieldError('field');
+        const validations = f.notifications.validations;
+        const expected = oldFails ? [] : ['B invalid'];
         return {
-          pass: JSON.stringify(finalErrors) === JSON.stringify(oldFails ? [] : ['B invalid']),
-          observed: { calls: deferred.calls.map((call) => call.value), afterB, finalErrors },
+          pass:
+            validations === 1 &&
+            JSON.stringify(afterB) === JSON.stringify(expected) &&
+            JSON.stringify(finalErrors) === JSON.stringify(expected),
+          observed: {
+            calls: deferred.calls.map((call) => call.value),
+            afterB,
+            finalErrors,
+            validations,
+          },
         };
       },
     );
@@ -476,22 +488,62 @@ export async function runExperiments(
         const f = await mount({ preserve });
         f.visible.value = false;
         await nextTick();
-        const afterUnmount = snapshot(f.model);
-        const registeredValues = f.api.getFieldsValue(true);
-        const deleted = !Object.prototype.hasOwnProperty.call(f.model, 'field');
+        const afterUnmount = { ...f.model };
+        const registeredValues = f.api.getFieldsValue();
+        const allValues = f.api.getFieldsValue(true);
         f.visible.value = true;
         await nextTick();
         return {
-          pass: preserve
-            ? !deleted &&
-              Object.keys(registeredValues).length === 0 &&
-              f.api.getFieldValue('field') === 'initial'
-            : deleted,
-          observed: { afterUnmount, registeredValues, afterRemount: f.api.getFieldsValue() },
+          pass:
+            !Object.hasOwn(registeredValues, 'field') &&
+            (preserve
+              ? allValues.field === 'initial' && f.api.getFieldValue('field') === 'initial'
+              : !Object.hasOwn(afterUnmount, 'field') && !Object.hasOwn(allValues, 'field')),
+          observed: {
+            afterUnmount,
+            registeredValues,
+            allValues,
+            afterRemount: f.api.getFieldsValue(),
+          },
         };
       },
     );
   }
+
+  await check(
+    'programmatic-validation',
+    '程序赋值与服务端错误',
+    '回填清除旧错误且不触发校验，显式写入的错误保留到手动校验',
+    async () => {
+      const f = await mount({
+        trigger: 'change',
+        fields: [{ name: 'field', rules: [{ required: true, message: 'required' }] }],
+      });
+      f.api.setFields([{ name: 'field', errors: ['old'] }]);
+      f.api.setFieldsValue({ field: '' });
+      await nextTick();
+      const afterFill = [...f.api.getFieldError('field')];
+      f.api.setFields([{ name: 'field', value: 'new', errors: ['server'] }]);
+      await nextTick();
+      const serverErrors = [...f.api.getFieldError('field')];
+      f.api.setFieldValue('field', '');
+      await delay(0);
+      const validations = f.notifications.validations;
+      const beforeSubmit = [...f.api.getFieldError('field')];
+      const result = await outcome(f.api.validateFields(['field']));
+      const afterSubmit = f.api.getFieldError('field');
+      return {
+        pass:
+          validations === 0 &&
+          afterFill.length === 0 &&
+          serverErrors[0] === 'server' &&
+          beforeSubmit.length === 0 &&
+          !result.ok &&
+          afterSubmit[0] === 'required',
+        observed: { validations, afterFill, serverErrors, beforeSubmit, afterSubmit },
+      };
+    },
+  );
 
   await check(
     'clear-on-destroy',

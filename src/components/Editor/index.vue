@@ -28,7 +28,7 @@
           <template #icon><StrikethroughOutlined /></template>
         </a-button>
 
-        <a-divider type="vertical" />
+        <a-divider orientation="vertical" />
 
         <!-- 标题 -->
         <a-button
@@ -55,7 +55,7 @@
           H3
         </a-button>
 
-        <a-divider type="vertical" />
+        <a-divider orientation="vertical" />
 
         <!-- 列表 -->
         <a-button
@@ -74,7 +74,7 @@
           <template #icon><OrderedListOutlined /></template>
         </a-button>
 
-        <a-divider type="vertical" />
+        <a-divider orientation="vertical" />
 
         <!-- 引用和代码 -->
         <a-button
@@ -93,7 +93,7 @@
           <template #icon><CodeOutlined /></template>
         </a-button>
 
-        <a-divider type="vertical" />
+        <a-divider orientation="vertical" />
 
         <!-- 图片和链接 -->
         <a-upload :show-upload-list="false" :before-upload="handleImageUpload" accept="image/*">
@@ -106,7 +106,7 @@
           <template #icon><LinkOutlined /></template>
         </a-button>
 
-        <a-divider type="vertical" />
+        <a-divider orientation="vertical" />
 
         <!-- 撤销重做 -->
         <a-button

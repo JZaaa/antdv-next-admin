@@ -40,7 +40,7 @@
           <a-flex gap="middle" vertical>
             <a-spin :spinning="nestedLoading">
               <a-alert
-                message="Alert message title"
+                title="Alert message title"
                 description="Further details about the context of this alert."
                 type="info"
               />
@@ -62,7 +62,7 @@
           <a-flex gap="middle" vertical>
             <a-spin :spinning="delayLoading" :delay="500">
               <a-alert
-                message="Alert message title"
+                title="Alert message title"
                 description="Further details about the context of this alert."
                 type="info"
               />

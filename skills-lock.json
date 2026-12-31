@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "antdv": {
+      "commit": "73a3d794386a7363e0157f614efb2c20a74d98fb",
+      "computedHash": "4570ef5c38840885baab70c28e2c47861c29b107ad219f466f6216766bd0027e",
+      "skillPath": "skills/antdv/SKILL.md",
+      "source": "antdv-next/cli",
+      "sourceType": "github"
+    },
+    "antdv-next-cli-create-pr": {
+      "commit": "73a3d794386a7363e0157f614efb2c20a74d98fb",
+      "computedHash": "4705375afe0564cdd7a0f2c290b9884b9ae27af3ff90a4fc3e27480f7409c820",
+      "skillPath": ".agents/skills/create-pr/SKILL.md",
+      "source": "antdv-next/cli",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

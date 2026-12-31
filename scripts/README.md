@@ -1,6 +1,6 @@
 # 开发与验收脚本
 
-这些脚本用于开发检查、浏览器回归、专项对照和报告生成，不进入业务页面的运行代码。现有 npm 命令名保持不变。
+这些脚本用于开发检查、浏览器回归、专项对照和报告生成，不进入业务页面的运行代码。统一用 pnpm 执行。
 
 ## 目录与用途
 
@@ -37,12 +37,12 @@ $env:VBEN_SOURCE = 'D:/www/vue/vue-vben-admin'
 ## 常规检查
 
 ```sh
-npm run check:compat
-npm run type-check
-npm run lint
-npm run test:unit:run
-npm run build
-npm run check:compat:dist
+pnpm run check:compat
+pnpm run type-check
+pnpm run lint
+pnpm run test:unit:run
+pnpm run build
+pnpm run check:compat:dist
 ```
 
 兼容检查覆盖有限的高风险规则，不自动证明所有依赖、CSS-in-JS 和动态 API 都兼容。当前两条例外是 Zod `z.union` 与新 Set API 同名导致的误报，不提供 polyfill。详细边界见 [Chrome 100 检查说明](../docs/chrome-100-ci.md)。
@@ -52,13 +52,13 @@ npm run check:compat:dist
 按顺序构建：完整应用构建会清空 `dist`，因此实验页和独立宿主必须在它后面构建。
 
 ```sh
-npm run build:demo
-npm run lab:form:build
-npm run check:form:standalone
-npm run lab:form:check -- --schema
-npm run lab:form:check -- --documentation
-npm run lab:form:check -- --documentation --user
-npm run lab:form:check -- --standalone
+pnpm run build:demo
+pnpm run lab:form:build
+pnpm run check:form:standalone
+pnpm run lab:form:check --schema
+pnpm run lab:form:check --documentation
+pnpm run lab:form:check --documentation --user
+pnpm run lab:form:check --standalone
 ```
 
 - 实际页面使用 Demo 构建提供模拟登录接口；普通 `build` 指向真实后端，直接预览可能无法登录。
@@ -74,7 +74,7 @@ npm run lab:form:check -- --standalone
 ```sh
 node scripts/form/compare-vben-form-runtime.mjs
 node scripts/form/generate-schema-form-audit.mjs
-npm run lab:form:check -- --performance
+pnpm run lab:form:check --performance
 node scripts/form/summarize-schema-form.mjs
 ```
 
@@ -92,22 +92,22 @@ node scripts/form/summarize-schema-form.mjs docs/spec/schema-form-performance-re
 - 缺少来源信息的旧报告、失败场景、缺轮次、重复轮次、缺原始样本或无效耗时都拒绝汇总，需要重新测量。
 - 静态 JS 体积是当前独立宿主入口及其静态依赖闭包，包含 Vue、antdv-next、TanStack 和示例启动代码，排除动态加载块及 CSS。它不是表单库增量体积；单独记录体积测量时间、manifest 和文件哈希，不能冒充性能测试时的构建产物。
 
-手动执行 `npm run test:unit:run` 仍运行全部单测（含表单）；现有 `check:ci` 本地命令保持不变。不要手工修改生成报告来替代重新验收。
+手动执行 `pnpm run test:unit:run` 仍运行全部单测（含表单）；现有 `check:ci` 本地命令保持不变。不要手工修改生成报告来替代重新验收。
 
 ## VXE Table 专项验收
 
 ```sh
-npm run check:table:project
-npm run lab:table:reference:build
-npm run lab:table:check
-npm run lab:table:check -- --standalone
-npm run lab:table:check -- --standalone-form
-npm run lab:table:check -- --example
-npm run lab:table:check -- --example --user
-npm run lab:table:check -- --reference
-npm run lab:table:check -- --performance
-npm run lab:table:check -- --performance-controls
-npm run check:table:report
+pnpm run check:table:project
+pnpm run lab:table:reference:build
+pnpm run lab:table:check
+pnpm run lab:table:check --standalone
+pnpm run lab:table:check --standalone-form
+pnpm run lab:table:check --example
+pnpm run lab:table:check --example --user
+pnpm run lab:table:check --reference
+pnpm run lab:table:check --performance
+pnpm run lab:table:check --performance-controls
+pnpm run check:table:report
 ```
 
 `check:table:project` 串行执行类型、Lint、全部单测、生产/Demo 构建及兼容检查，最后构建 Table lab 和独立复制宿主。主项目构建会清空 dist，必须先运行；完成后不要在浏览器验收中途重新构建主项目。性能两组应独占运行，避免与构建或其他浏览器检查争用资源。

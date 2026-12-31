@@ -90,7 +90,7 @@
         </a-col>
       </a-row>
 
-      <a-divider orientation="left">{{ $t("common.preview") }}</a-divider>
+      <a-divider title-placement="start">{{ $t("common.preview") }}</a-divider>
       <a-card :title="$t('examples.codeEditor.outputPreview')" size="small">
         <pre class="output-preview">{{ jsonContent }}</pre>
       </a-card>

@@ -22,39 +22,41 @@
 
 ## 快速开始
 
+使用 Node.js 22.13+ 和 pnpm。项目在 `package.json` 的 `packageManager` 字段中指定 pnpm 版本，依赖版本以 `pnpm-lock.yaml` 为准。
+
 ```bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 开发服务默认运行在 `http://localhost:3000`。
 
-开发模式下，动态图标分组与页面直接引入的图标统一复用 `@antdv-next/icons` 预构建总入口，避免同时预构建全量单图标入口而产生数百个模块请求。完整图标选择器仍可使用，生产环境继续按分组引入单图标。更新后如需强制刷新旧预构建缓存，可运行 `npm run dev -- --force`；该优化主要减少开发请求数，不代表图标资源体积同比减少。
+开发模式下，动态图标分组与页面直接引入的图标统一复用 `@antdv-next/icons` 预构建总入口，避免同时预构建全量单图标入口而产生数百个模块请求。完整图标选择器仍可使用，生产环境继续按分组引入单图标。更新后如需强制刷新旧预构建缓存，可运行 `pnpm run dev --force`；该优化主要减少开发请求数，不代表图标资源体积同比减少。
 
 常用验证命令:
 
 ```bash
-npm run lint             # oxlint src mock
-npm run format:check     # oxfmt --check src mock
-npm run type-check       # 检查 Vue 应用和 Node 构建配置
-npm run test:unit:run    # Vitest one-shot
-npm run build            # 仅生产构建
-npm run build:demo       # 在线 Demo 构建，启用浏览器端 Mock
-npm run build:check      # 类型检查 + 生产构建
-npm run build:demo:check # 类型检查 + 在线 Demo 构建
-npm run preview          # 预览生产构建
-npm run check:compat     # Chrome 100 配置与源码规则检查
-npm run check:compat:dist # 检查构建后的静态 CSS（需先构建）
-npm run check:ci         # 完整 CI 检查，含生产和 Demo 构建
+pnpm run lint             # oxlint src mock
+pnpm run format:check     # oxfmt --check src mock
+pnpm run type-check       # 检查 Vue 应用和 Node 构建配置
+pnpm run test:unit:run    # Vitest one-shot
+pnpm run build            # 仅生产构建
+pnpm run build:demo       # 在线 Demo 构建，启用浏览器端 Mock
+pnpm run build:check      # 类型检查 + 生产构建
+pnpm run build:demo:check # 类型检查 + 在线 Demo 构建
+pnpm run preview          # 预览生产构建
+pnpm run check:compat     # Chrome 100 配置与源码规则检查
+pnpm run check:compat:dist # 检查构建后的静态 CSS（需先构建）
+pnpm run check:ci         # 完整 CI 检查，含生产和 Demo 构建
 ```
 
 发布或提交前建议执行:
 
 ```bash
-npm run lint && npm run format:check && npm run type-check && npm run test:unit:run && npm run build:check
+pnpm run lint && pnpm run format:check && pnpm run type-check && pnpm run test:unit:run && pnpm run build:check
 ```
 
-Chrome 100 防回归检查已接入 Build 和 Pages 工作流，使用 `pnpm install --frozen-lockfile` 安装依赖。完整检查可运行 `npm run check:ci`，最后生成 Demo 产物。规则范围、兼容例外和发布注意事项见 [Chrome 100 自动检查](docs/chrome-100-ci.md)。
+Chrome 100 防回归检查已接入 Build 和 Pages 工作流，使用 `pnpm install --frozen-lockfile` 安装依赖。完整检查可运行 `pnpm run check:ci`，最后生成 Demo 产物。规则范围、兼容例外和发布注意事项见 [Chrome 100 自动检查](docs/chrome-100-ci.md)。
 
 ## 部署路径与路由模式
 
@@ -310,7 +312,7 @@ VITE_DEMO_MODE=true
 VITE_API_BASE_URL=/api
 ```
 
-真实生产发布使用 `npm run build`；在线 Demo 发布使用 `npm run build:demo`。不要将 `.env.demo` 作为真实项目的生产配置。
+真实生产发布使用 `pnpm run build`；在线 Demo 发布使用 `pnpm run build:demo`。不要将 `.env.demo` 作为真实项目的生产配置。
 
 接口响应建议遵循:
 
@@ -355,8 +357,8 @@ src/types/[entity].ts
 单元测试使用 Vitest，配置在 `vitest.config.ts`:
 
 ```bash
-npm run test:unit       # watch mode
-npm run test:unit:run   # one-shot
+pnpm run test:unit       # watch mode
+pnpm run test:unit:run   # one-shot
 ```
 
 当前单测覆盖认证与路由权限、VXE Table 查询代理与状态、表单行为、ValueDisplay 格式化与复制、关键词搜索等逻辑。

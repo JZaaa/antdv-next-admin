@@ -9,15 +9,15 @@ pnpm install --frozen-lockfile
 pnpm run check:ci
 ```
 
-已经安装依赖时，也可以用 `npm run check:ci` 执行相同检查。CI 以 `pnpm-lock.yaml` 为准，不在安装后执行 `pnpm add`；Rolldown 的 Linux 原生绑定由锁文件中的平台可选依赖安装。
+CI 以 `pnpm-lock.yaml` 为准，不在安装后执行 `pnpm add`；Rolldown 的 Linux 原生绑定由锁文件中的平台可选依赖安装。
 
 | 命令 | 内容 |
 | --- | --- |
-| `npm run check:compat` | 校验生产/Demo 的最终 Vite JS/CSS 目标、Browserslist、安装的 Tailwind 主版本，以及 src 中的 JS/TS、Vue 脚本和模板表达式 |
-| `npm run check:compat:dist` | 上述检查，加上已有 dist 中的静态 CSS；需要先构建 |
-| `npm run check:ci` | 专项检查 → 类型 → Lint → 全部单元测试 → 生产构建及 CSS 检查 → Demo 构建及 CSS 检查 |
+| `pnpm run check:compat` | 校验生产/Demo 的最终 Vite JS/CSS 目标、Browserslist、安装的 Tailwind 主版本，以及 src 中的 JS/TS、Vue 脚本和模板表达式 |
+| `pnpm run check:compat:dist` | 上述检查，加上已有 dist 中的静态 CSS；需要先构建 |
+| `pnpm run check:ci` | 专项检查 → 类型 → Lint → 全部单元测试 → 生产构建及 CSS 检查 → Demo 构建及 CSS 检查 |
 
-`check:ci` 最后生成的是 Demo 产物，发布真实后端版本时需重新执行 `npm run build` 和 `npm run check:compat:dist`。兼容检查会输出文件、行号、规则和命中的代码；压缩产物的行号通常为 1。
+`check:ci` 最后生成的是 Demo 产物，发布真实后端版本时需重新执行 `pnpm run build` 和 `pnpm run check:compat:dist`。兼容检查会输出文件、行号、规则和命中的代码；压缩产物的行号通常为 1。
 
 ## 检查规则
 

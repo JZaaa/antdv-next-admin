@@ -155,7 +155,7 @@ app.mount('#app')</code></pre>
                   </a-splitter-panel>
                   <a-splitter-panel :size="100">
                     <div class="panel-content panel-terminal">
-                      <span class="terminal-prompt">$</span> npm run dev
+                      <span class="terminal-prompt">$</span> pnpm run dev
                     </div>
                   </a-splitter-panel>
                 </a-splitter>

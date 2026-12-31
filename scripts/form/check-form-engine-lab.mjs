@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { cpus, totalmem, tmpdir, platform, arch } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer, preview } from 'vite';
+import { createServer, loadEnv, preview } from 'vite';
 
 import { verifySchemaFormExample } from './schema-form-example-scenario.mjs';
 
@@ -24,6 +24,8 @@ const development = process.argv.includes('--dev');
 const standalone = process.argv.includes('--standalone');
 const documentation = process.argv.includes('--documentation');
 const example = process.argv.includes('--example') || documentation;
+const routerHistory = loadEnv(development ? 'development' : 'demo', root).VITE_ROUTER_HISTORY;
+const examplePath = routerHistory === 'history' ? '/examples/schema-form' : '/#/examples/schema-form';
 const exampleUser = process.argv.includes('--user') ? 'user' : 'admin';
 if (standalone && development)
   throw new Error('Standalone verification uses its production build.');
@@ -61,10 +63,10 @@ if (
 ) {
   throw new Error(
     example
-      ? '请先运行 npm run build:demo（需要模拟登录接口）。'
+      ? '请先运行 pnpm run build:demo（需要模拟登录接口）。'
       : standalone
-        ? '请先运行 npm run check:form:standalone。'
-        : '请先运行 npm run lab:form:build。',
+        ? '请先运行 pnpm run check:form:standalone。'
+        : '请先运行 pnpm run lab:form:build。',
   );
 }
 
@@ -178,7 +180,7 @@ try {
     'Page.navigate',
     {
       url: example
-        ? `http://localhost:${address.port}/examples/schema-form`
+        ? `http://localhost:${address.port}${examplePath}`
         : `http://localhost:${address.port}/?autorun=1&engine=${engine}`,
     },
     sessionId,

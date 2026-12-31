@@ -20,7 +20,7 @@
           :open="authStore.sessionChanged"
           :title="t('login.sessionChangedTitle')"
           :closable="false"
-          :mask-closable="false"
+          :mask="{ closable: false }"
           :keyboard="false"
         >
           <p>{{ t('login.sessionChangedMessage') }}</p>
@@ -80,12 +80,8 @@ const antdThemeConfig = computed<ThemeConfig>(() => ({
 }));
 
 const inputConfig = computed(() => appDefaultSettings.input);
-const selectConfig = computed(
-  () => appDefaultSettings.select as unknown as Record<string, unknown>,
-);
-const datePickerConfig = computed(
-  () => appDefaultSettings.datePicker as unknown as Record<string, unknown>,
-);
+const selectConfig = computed(() => ({ allowClear: appDefaultSettings.select.allowClear }));
+const datePickerConfig = computed(() => appDefaultSettings.datePicker);
 const buttonConfig = computed(() => appDefaultSettings.button);
 const antdLocale = computed(() => {
   return antdLocaleMap[locale.value as keyof typeof antdLocaleMap] ?? zhCN;

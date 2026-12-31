@@ -4,7 +4,7 @@
       <h2>{{ $t('examples.scaffold.testing.title') }}</h2>
       <p class="text-secondary">{{ $t('examples.scaffold.testing.description') }}</p>
 
-      <a-alert type="info" show-icon :message="$t('examples.scaffold.testing.alertMessage')" />
+      <a-alert type="info" show-icon :title="$t('examples.scaffold.testing.alertMessage')" />
     </div>
 
     <div class="card mb-lg">
