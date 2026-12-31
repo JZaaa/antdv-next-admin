@@ -4,7 +4,7 @@
     "date": "2026-12-31",
     "browser": "Chrome 100.0.4896.0",
     "tableScenarios": 48,
-    "exampleScenariosPerRole": 17,
+    "exampleScenariosPerRole": 18,
     "projectUnitTests": 348,
     "standaloneHosts": ["table", "table+form+bridge"],
     "report": "docs/spec/vxe-table-project-checks.json",

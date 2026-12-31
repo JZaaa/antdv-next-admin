@@ -252,7 +252,16 @@ watch(
   }
 
   &.theme-light {
+    --sidebar-hover-bg: var(--color-bg-layout);
+    --sidebar-selected-bg: var(--color-primary-bg);
+    --sidebar-selected-color: var(--color-primary);
     background: var(--color-bg-container);
+
+    html.dark & {
+      --sidebar-hover-bg: var(--color-fill-quaternary);
+      --sidebar-selected-bg: #{compat.fade('color-primary', 0.2)};
+      --sidebar-selected-color: var(--color-primary-3);
+    }
 
     :deep(.ant-menu) {
       background: var(--color-bg-container);
@@ -355,7 +364,7 @@ watch(
     .sidebar-menu {
       :deep(.ant-menu-item),
       :deep(.ant-menu-submenu-title) {
-        color: rgba(0, 0, 0, 0.85) !important;
+        color: var(--color-text-primary) !important;
       }
 
       :deep(.ant-menu-item .ant-menu-title-content),
@@ -366,19 +375,18 @@ watch(
         color: inherit !important;
       }
 
-      :deep(.ant-menu-item:hover),
+      :deep(.ant-menu-item:not(.ant-menu-item-selected):hover),
       :deep(.ant-menu-submenu-title:hover) {
-        color: rgba(0, 0, 0, 0.88) !important;
-        background: #f5f7fa !important;
+        background: var(--sidebar-hover-bg) !important;
+      }
+
+      :deep(.ant-menu-item-selected),
+      :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
+        color: var(--sidebar-selected-color) !important;
       }
 
       :deep(.ant-menu-item-selected) {
-        color: var(--color-primary) !important;
-        background: var(--color-primary-bg) !important;
-      }
-
-      :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
-        color: var(--color-primary) !important;
+        background: var(--sidebar-selected-bg) !important;
       }
     }
   }
@@ -394,6 +402,7 @@ watch(
   border-radius: 3px;
 }
 
+html.dark .admin-sidebar::-webkit-scrollbar-thumb,
 .admin-sidebar.theme-dark::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.2);
 }

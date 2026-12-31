@@ -1,3 +1,43 @@
+// Composite translucent text and selected backgrounds before measuring contrast.
+function darkSidebarContrast() {
+  const menu = document.querySelector('.admin-sidebar .sidebar-menu');
+  const canvas = document.createElement('canvas');
+  canvas.height = canvas.width = 1;
+  const ctx = canvas.getContext('2d');
+  function luminance(color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data, (value) => {
+      const c = value / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const read = (selector) => {
+    const item = menu.querySelector(selector);
+    const label = item.querySelector('.ant-menu-title-content');
+    const color = getComputedStyle(label).color;
+    for (const icon of item.querySelectorAll('.app-icon, .ant-menu-submenu-arrow')) {
+      if (getComputedStyle(icon).color !== color) throw new Error('Menu icon color mismatch');
+    }
+    const layers = [];
+    for (let el = item.parentElement; el; el = el.parentElement) {
+      layers.push(getComputedStyle(el).backgroundColor);
+    }
+    ctx.clearRect(0, 0, 1, 1);
+    layers.reverse().forEach(luminance);
+    const background = luminance(getComputedStyle(item).backgroundColor);
+    const text = luminance(color);
+    return Number(((text + 0.05) / (background + 0.05)).toFixed(2));
+  };
+  return {
+    normal: read('.ant-menu-item:not(.ant-menu-item-selected)'),
+    nested: read('.ant-menu-sub .ant-menu-item:not(.ant-menu-item-selected)'),
+    parent: read('.ant-menu-submenu-selected > .ant-menu-submenu-title'),
+    selected: read('.ant-menu-item-selected'),
+  };
+}
+
 export async function verifyExample(send, session, username) {
   async function evaluate(expression) {
     const response = await send(
@@ -84,7 +124,7 @@ export async function verifyExample(send, session, username) {
   await evaluate(
     `Array.from(document.querySelectorAll('.ant-select-dropdown .ant-select-item-option')).find(option=>option.textContent.includes('管理员')).click()`,
   );
-  await until(`!!document.querySelector('[data-table-demo="edit"] .vxe-body--row input')`);
+  await until(`!!document.querySelector('[data-table-demo="edit"] .ant-picker input')`);
   await evaluate(`document.querySelector('[data-table-demo="edit"] .ant-picker input').click()`);
   await until(`!!document.querySelector('.ant-picker-dropdown')`);
   await send(
@@ -205,6 +245,10 @@ export async function verifyExample(send, session, username) {
   if (dark === 'rgb(255, 255, 255)') throw new Error('Dark table remains white');
   results.push({ id: 'example-dark-theme', status: 'pass', observed: dark });
   const viewedDark = await captureViewed();
+  const contrast = await evaluate(`(${darkSidebarContrast})()`);
+  if (Object.values(contrast).some((ratio) => ratio < 4.5))
+    throw new Error(`Low dark sidebar contrast: ${JSON.stringify(contrast)}`);
+  results.push({ id: 'example-dark-sidebar-contrast', status: 'pass', observed: contrast });
   await click('viewed', '清空已读');
   await until(`!${readRow}`);
   results.push({ id: 'example-viewed-themes-clear', status: 'pass' });
